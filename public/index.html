@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spyne — Affiliate Lead Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF6B00;
+  --orange-light: #FF8533;
+  --orange-dim: rgba(255,107,0,0.09);
+  --orange-border: rgba(255,107,0,0.28);
+  --bg: #EDEEF0;
+  --bg2: #FFFFFF;
+  --bg3: #F5F6F8;
+  --bg4: #E8EAED;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.12);
+  --text: #18191C;
+  --text2: #6B7280;
+  --text3: #A3AAB5;
+  --green: #15924F;
+  --green-dim: rgba(21,146,79,0.1);
+  --green-border: rgba(21,146,79,0.25);
+  --blue: #2270D8;
+  --blue-dim: rgba(34,112,216,0.1);
+  --red: #D93030;
+  --red-dim: rgba(217,48,48,0.09);
+  --red-border: rgba(217,48,48,0.25);
+  --amber: #B87000;
+  --amber-dim: rgba(184,112,0,0.1);
+  --r: 10px; --rl: 14px; --rxl: 20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:600}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg3)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:99px}
+
+/* inputs */
+input,select,textarea{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:9px 13px;color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;transition:border .18s,box-shadow .18s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-dim)}
+input::placeholder,textarea::placeholder{color:var(--text3)}
+input[readonly]{cursor:default;opacity:.55;background:var(--bg4)}
+select option{background:#fff}
+label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px;letter-spacing:.03em;text-transform:uppercase}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.btn:hover{background:var(--bg4)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+.btn-primary{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-light);border-color:var(--orange-light)}
+.btn-success{background:var(--green-dim);border-color:var(--green-border);color:var(--green)}
+.btn-success:hover{background:rgba(21,146,79,.18)}
+.btn-danger{background:var(--red-dim);border-color:var(--red-border);color:var(--red)}
+.btn-danger:hover{background:rgba(217,48,48,.16)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text2)}
+.btn-ghost:hover{background:var(--bg4);color:var(--text)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-full{width:100%}
+
+/* cards */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:18px 20px}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.badge-pending{background:var(--amber-dim);color:var(--amber)}
+.badge-approved{background:var(--green-dim);color:var(--green)}
+.badge-submitted{background:var(--blue-dim);color:var(--blue)}
+
+/* screens */
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+
+/* ── LOGIN / REGISTER ── */
+#authScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(255,107,0,.07) 0%,transparent 65%)}
+.auth-box{width:420px;background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rxl);padding:36px 32px;animation:fadeUp .25s}
+@keyframes fadeUp{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.auth-logo{width:44px;height:44px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:18px}
+.auth-box h2{font-size:22px;margin-bottom:4px}
+.auth-box .sub{font-size:13px;color:var(--text2);margin-bottom:24px}
+.auth-tabs{display:flex;gap:4px;background:var(--bg3);padding:4px;border-radius:var(--r);border:1px solid var(--border);margin-bottom:22px}
+.auth-tab{flex:1;padding:7px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;border:none;border-radius:7px;cursor:pointer;color:var(--text2);background:transparent;transition:all .15s}
+.auth-tab.active{background:var(--bg2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.role-toggle{display:flex;gap:6px;background:var(--bg3);padding:4px;border-radius:var(--r);border:1px solid var(--border);margin-bottom:20px}
+.role-btn{flex:1;padding:7px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;border:none;border-radius:7px;cursor:pointer;color:var(--text2);background:transparent;transition:all .15s}
+.role-btn.active{background:var(--bg4);color:var(--text)}
+.form-row{margin-bottom:13px}
+.form-hint{font-size:11px;color:var(--text3);text-align:center;margin-top:14px;line-height:1.7}
+.form-hint strong{color:var(--text2)}
+.divider-text{text-align:center;font-size:12px;color:var(--text3);margin:14px 0;position:relative}
+.divider-text::before,.divider-text::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:var(--border2)}
+.divider-text::before{left:0}.divider-text::after{right:0}
+.link-btn{background:none;border:none;color:var(--orange);cursor:pointer;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;padding:0;text-decoration:underline;text-underline-offset:2px}
+
+/* ── TOPNAV ── */
+.topnav{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--border);background:rgba(237,238,240,.92);backdrop-filter:blur(14px);position:sticky;top:0;z-index:200}
+.topnav-brand{display:flex;align-items:center;gap:10px}
+.topnav-logo{width:32px;height:32px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff}
+.topnav-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.topnav-sub{font-size:12px;color:var(--text3);margin-top:-2px}
+.topnav-right{display:flex;align-items:center;gap:8px}
+
+/* ── MAIN ── */
+.main{max-width:960px;margin:0 auto;padding:28px 24px}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:16px 18px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px}
+.stat-card.s-orange::before{background:var(--orange)}
+.stat-card.s-green::before{background:var(--green)}
+.stat-card.s-blue::before{background:var(--blue)}
+.stat-label{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.stat-val{font-size:32px;font-weight:700;font-family:'Space Grotesk',sans-serif;line-height:1}
+.s-orange .stat-val{color:var(--orange)}.s-green .stat-val{color:var(--green)}.s-blue .stat-val{color:var(--blue)}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:4px;margin-bottom:18px;flex-wrap:wrap}
+.tab{padding:7px 15px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text2);background:transparent;border:1px solid transparent;font-family:'DM Sans',sans-serif;transition:all .15s}
+.tab:hover{color:var(--text);background:var(--bg3)}
+.tab.active{background:var(--bg2);color:var(--text);border-color:var(--border2);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tab-count{display:inline-flex;align-items:center;justify-content:center;background:var(--bg4);color:var(--text2);width:18px;height:18px;border-radius:99px;font-size:10px;font-weight:600;margin-left:4px}
+.tab.active .tab-count{background:var(--orange-dim);color:var(--orange)}
+
+/* ── LEAD CARDS ── */
+.lead-list{display:flex;flex-direction:column;gap:9px}
+.lead-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:13px 16px;display:flex;align-items:center;gap:13px;transition:border-color .15s}
+.lead-card:hover{border-color:var(--border2)}
+.avatar{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:'Space Grotesk',sans-serif;background:var(--bg4);color:var(--text2);border:1px solid var(--border)}
+.lead-info{flex:1;min-width:0}
+.lead-name{font-size:14px;font-weight:600}
+.lead-meta{font-size:12px;color:var(--text2);margin-top:1px}
+.lead-actions{display:flex;align-items:center;gap:7px}
+
+/* approved / submitted */
+.prospect-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:15px;transition:border-color .15s}
+.prospect-card:hover{border-color:var(--orange-border)}
+.prospect-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fill-btn{width:100%;background:var(--orange-dim);border:1px solid var(--orange-border);color:var(--orange);font-size:13px;font-weight:600;padding:9px;border-radius:var(--r);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px}
+.fill-btn:hover{background:rgba(255,107,0,.16)}
+.submitted-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:15px}
+.submitted-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.dl{font-size:11px;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.dv{font-size:13px;color:var(--text);font-weight:500;margin-top:2px}
+.ptag{background:var(--blue-dim);color:var(--blue);border-radius:5px;padding:2px 8px;font-size:11px;font-weight:500;display:inline-block;margin:2px 2px 0 0}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.32);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rxl);padding:28px;width:620px;max-width:100%;max-height:90vh;overflow-y:auto;animation:fadeUp .2s}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.modal-title{font-size:18px}
+.modal-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s}
+.modal-close:hover{background:var(--bg4);color:var(--text)}
+.fsec{margin-bottom:20px}
+.fsec-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+
+/* product tags */
+.prod-tag{display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2);color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;margin:3px}
+.prod-tag:hover{border-color:var(--orange-border);color:var(--text)}
+.prod-tag.sel{background:var(--orange-dim);border-color:var(--orange-border);color:var(--orange)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;right:24px;background:#1A1C20;border:1px solid rgba(255,255,255,.1);color:#F0F0F0;padding:11px 17px;border-radius:var(--rl);font-size:13px;z-index:1000;display:none;align-items:center;gap:9px;max-width:340px;box-shadow:0 8px 32px rgba(0,0,0,.25);animation:fadeUp .2s}
+.toast.show{display:flex}
+.toast-icon{font-size:15px;flex-shrink:0}
+
+/* ── LOADER ── */
+.loader-wrap{display:flex;align-items:center;justify-content:center;padding:48px;flex-direction:column;gap:12px;color:var(--text3);font-size:13px}
+.spinner{width:28px;height:28px;border:2.5px solid var(--bg4);border-top-color:var(--orange);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:48px 24px;color:var(--text3);font-size:14px}
+.empty-icon{font-size:32px;margin-bottom:10px;opacity:.35}
+
+/* ── USER MGMT ── */
+.user-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.user-row:last-child{border-bottom:none}
+.role-pill{padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600}
+.role-pill.admin{background:var(--orange-dim);color:var(--orange)}
+.role-pill.affiliate{background:var(--blue-dim);color:var(--blue)}
+.pending-pill{background:var(--amber-dim);color:var(--amber);padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600}
+
+/* ── PENDING REGISTER ── */
+.reg-card{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--rl);padding:13px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+
+/* ── INFO BOX ── */
+.info-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--text2);margin-bottom:18px}
+.info-box strong{color:var(--text)}
+
+/* ── SECTION HEAD ── */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-head h3{font-size:15px}
+
+/* notice banner */
+.notice{background:rgba(255,107,0,.07);border:1px solid var(--orange-border);border-radius:var(--r);padding:10px 14px;font-size:12.5px;color:var(--orange);margin-bottom:20px;line-height:1.6}
+.notice strong{font-weight:600}
+
+@media(max-width:640px){.g2,.g3,.stats-grid{grid-template-columns:1fr}.main{padding:16px}.modal{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"><span class="toast-icon" id="toastIcon"></span><span id="toastMsg"></span></div>
+<div id="modalOverlay" class="modal-overlay"><div class="modal" id="modalContent"></div></div>
+
+<!-- ══════════════════════════════ AUTH SCREEN ══════════════════════ -->
+<div id="authScreen" class="screen active" style="display:flex">
+  <div class="auth-box">
+    <div class="auth-logo">S</div>
+    <h2>Affiliate Portal</h2>
+    <p class="sub">Powered by Spyne</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="showAuthTab('login')">Sign in</button>
+      <button class="auth-tab" id="tabRegister" onclick="showAuthTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div id="loginPanel">
+      <div class="role-toggle">
+        <button class="role-btn active" id="roleAffiliate" onclick="setRole('affiliate')">Affiliate</button>
+        <button class="role-btn" id="roleAdmin" onclick="setRole('admin')">Admin</button>
+      </div>
+      <div class="form-row"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com"></div>
+      <div class="form-row"><label>Password</label><input id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-primary btn-full" id="loginBtn" onclick="doLogin()" style="margin-top:4px">Sign in →</button>
+      <div class="form-hint" id="loginHint">Demo affiliate: <strong>alex@spyne.com</strong> / <strong>demo123</strong></div>
+    </div>
+
+    <!-- REGISTER PANEL -->
+    <div id="registerPanel" style="display:none">
+      <div class="notice"><strong>Note:</strong> Registration requests go to admin for approval. You'll get credentials once approved.</div>
+      <div class="g2" style="margin-bottom:13px">
+        <div class="form-row"><label>Full name *</label><input id="reg_name" placeholder="Your full name"></div>
+        <div class="form-row"><label>Email *</label><input id="reg_email" type="email" placeholder="you@company.com"></div>
+      </div>
+      <div class="g2" style="margin-bottom:13px">
+        <div class="form-row"><label>Phone</label><input id="reg_phone" placeholder="+91 98xxx xxxxx"></div>
+        <div class="form-row"><label>Company</label><input id="reg_company" placeholder="Your company"></div>
+      </div>
+      <div class="form-row"><label>Why do you want to join? *</label><textarea id="reg_reason" rows="2" placeholder="Brief note about your background…" style="resize:vertical"></textarea></div>
+      <button class="btn btn-primary btn-full" id="registerBtn" onclick="doRegister()" style="margin-top:6px">Submit request →</button>
+      <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--text2)">Already have an account? <button class="link-btn" onclick="showAuthTab('login')">Sign in</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ AFFILIATE SCREEN ═════════════════════ -->
+<div id="affiliateScreen" class="screen">
+  <div class="topnav">
+    <div class="topnav-brand">
+      <div class="topnav-logo">S</div>
+      <div><div class="topnav-title">Spyne Partner Portal</div><div class="topnav-sub" id="affUserLabel">—</div></div>
+    </div>
+    <div class="topnav-right">
+      <button class="btn btn-primary btn-sm" onclick="openSubmitModal()">+ Submit lead</button>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="stats-grid" id="affStats"></div>
+    <div class="tabs" id="affTabs">
+      <button class="tab active" onclick="switchAffTab('pending',this)">Pending <span class="tab-count" id="tc-p">0</span></button>
+      <button class="tab" onclick="switchAffTab('approved',this)">Approved <span class="tab-count" id="tc-a">0</span></button>
+      <button class="tab" onclick="switchAffTab('submitted',this)">Submitted <span class="tab-count" id="tc-s">0</span></button>
+    </div>
+    <div id="affContent"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ ADMIN SCREEN ═══════════════════════ -->
+<div id="adminScreen" class="screen">
+  <div class="topnav">
+    <div class="topnav-brand">
+      <div class="topnav-logo">S</div>
+      <div><div class="topnav-title">Spyne Admin</div><div class="topnav-sub">Lead Management</div></div>
+    </div>
+    <div class="topnav-right">
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="stats-grid" id="adminStats"></div>
+    <div class="tabs" id="adminTabs">
+      <button class="tab active" onclick="switchAdminTab('pending',this)">Pending <span class="tab-count" id="atc-p">0</span></button>
+      <button class="tab" onclick="switchAdminTab('approved',this)">Approved <span class="tab-count" id="atc-a">0</span></button>
+      <button class="tab" onclick="switchAdminTab('submitted',this)">Submitted <span class="tab-count" id="atc-s">0</span></button>
+      <button class="tab" onclick="switchAdminTab('all',this)">All leads <span class="tab-count" id="atc-all">0</span></button>
+      <button class="tab" onclick="switchAdminTab('registrations',this)">Registrations <span class="tab-count" id="atc-reg">0</span></button>
+      <button class="tab" onclick="switchAdminTab('users',this)">Users</button>
+    </div>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  CONFIG
+// ═══════════════════════════════════════════════════════════════════
+// Auto-detect: when served by our Express backend, use relative URLs.
+// When running the HTML file directly (file://), falls back to localhost.
+const BASE_URL = window.location.protocol === 'file:'
+  ? 'http://localhost:3000'
+  : '';
+
+// JWT token stored in memory (not localStorage — more secure)
+let _token = null;
+function getToken()      { return _token; }
+function setToken(t)     { _token = t; }
+function clearToken()    { _token = null; }
+
+// ═══════════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════════
+let currentUser = null;
+let loginRole   = 'affiliate';
+let affTab      = 'pending';
+let adminTab    = 'pending';
+let selProds    = [];
+
+// ═══════════════════════════════════════════════════════════════════
+//  API WRAPPER — real REST calls to Express backend
+// ═══════════════════════════════════════════════════════════════════
+async function apiFetch(method, path, body) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (getToken()) headers['Authorization'] = 'Bearer ' + getToken();
+  const opts = { method, headers };
+  if (body) opts.body = JSON.stringify(body);
+  const res  = await fetch(BASE_URL + path, opts);
+  const data = await res.json().catch(() => ({ error: 'Server error — no JSON response' }));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+// Translate old action-based calls → new REST endpoints
+async function api(action, payload = {}) {
+  switch (action) {
+    // Auth
+    case 'login':
+      return apiFetch('POST', '/api/auth/login', { email: payload.email, pass: payload.pass, role: payload.role });
+    case 'register':
+      return apiFetch('POST', '/api/auth/register', payload);
+
+    // Leads
+    case 'getLeads':
+      return apiFetch('GET', '/api/leads');
+    case 'submitLead':
+      return apiFetch('POST', '/api/leads', payload);
+    case 'submitLeadDetails':
+      return apiFetch('POST', `/api/leads/${payload.leadId}/details`, { details: payload.details });
+    case 'updateLeadStatus':
+      return apiFetch('PATCH', `/api/leads/${payload.leadId}/status`, { status: payload.status });
+
+    // Users
+    case 'getUsers':
+      return apiFetch('GET', '/api/users');
+    case 'addUser':
+      return apiFetch('POST', '/api/users', { name: payload.name, email: payload.email, pass: payload.pass, role: payload.role });
+    case 'deleteUser':
+      return apiFetch('DELETE', `/api/users/${payload.userId}`);
+
+    // Registrations
+    case 'getRegistrations':
+      return apiFetch('GET', '/api/registrations');
+    case 'approveRegistration':
+      return apiFetch('POST', `/api/registrations/${payload.regId}/approve`, { password: payload.password });
+    case 'rejectRegistration':
+      return apiFetch('POST', `/api/registrations/${payload.regId}/reject`);
+
+    default:
+      throw new Error('Unknown action: ' + action);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════════════════════
+function initials(n) { return (n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
+function fmtDate(d) { if(!d) return '—'; try { return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); } catch(e){ return d; } }
+
+function toast(msg, type='ok') {
+  const icons = { ok:'✓', err:'✕', info:'◎', load:'⟳' };
+  document.getElementById('toastIcon').textContent = icons[type]||'◎';
+  document.getElementById('toastMsg').textContent  = msg;
+  const t = document.getElementById('toast');
+  t.className = 'toast show';
+  t.style.borderLeftColor = type==='err' ? 'rgba(217,48,48,.5)' : type==='ok' ? 'rgba(21,146,79,.5)' : 'rgba(255,107,0,.4)';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), type==='load'?99999:3200);
+}
+function toastClear() { document.getElementById('toast').classList.remove('show'); }
+
+function loader(msg='Loading…') { return `<div class="loader-wrap"><div class="spinner"></div>${msg}</div>`; }
+function emptyState(msg) { return `<div class="empty"><div class="empty-icon">◉</div>${msg}</div>`; }
+
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+function setBtnLoading(id, loading, text='') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.disabled = loading;
+  if (loading) { el.dataset.orig = el.textContent; el.innerHTML = `<span class="spinner" style="width:14px;height:14px;border-width:2px"></span>`; }
+  else el.textContent = text || el.dataset.orig || '';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  AUTH SCREEN
+// ═══════════════════════════════════════════════════════════════════
+function showAuthTab(tab) {
+  document.getElementById('loginPanel').style.display    = tab==='login'    ? '' : 'none';
+  document.getElementById('registerPanel').style.display = tab==='register' ? '' : 'none';
+  document.getElementById('tabLogin').classList.toggle('active',    tab==='login');
+  document.getElementById('tabRegister').classList.toggle('active', tab==='register');
+}
+
+function setRole(r) {
+  loginRole = r;
+  document.getElementById('roleAffiliate').classList.toggle('active', r==='affiliate');
+  document.getElementById('roleAdmin').classList.toggle('active',     r==='admin');
+  if (r==='affiliate') {
+    document.getElementById('loginEmail').value = 'alex@spyne.com';
+    document.getElementById('loginPass').value  = 'demo123';
+    document.getElementById('loginHint').innerHTML = 'Demo: <strong>alex@spyne.com</strong> / <strong>demo123</strong>';
+  } else {
+    document.getElementById('loginEmail').value = 'admin@spyne.com';
+    document.getElementById('loginPass').value  = 'admin123';
+    document.getElementById('loginHint').innerHTML = 'Demo: <strong>admin@spyne.com</strong> / <strong>admin123</strong>';
+  }
+}
+
+async function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('loginPass').value;
+  if (!email || !pass) { toast('Please enter email and password', 'err'); return; }
+  setBtnLoading('loginBtn', true);
+  try {
+    const { token, user } = await api('login', { email, pass, role: loginRole });
+    setToken(token);
+    currentUser = user;
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('authScreen').classList.remove('active');
+    if (user.role === 'admin') {
+      document.getElementById('adminScreen').classList.add('active');
+      await renderAdmin();
+    } else {
+      document.getElementById('affiliateScreen').classList.add('active');
+      document.getElementById('affUserLabel').textContent = user.name;
+      await renderAffiliate();
+    }
+  } catch(e) { toast(e.message, 'err'); }
+  finally { setBtnLoading('loginBtn', false, 'Sign in →'); }
+}
+
+async function doRegister() {
+  const name    = document.getElementById('reg_name').value.trim();
+  const email   = document.getElementById('reg_email').value.trim().toLowerCase();
+  const phone   = document.getElementById('reg_phone').value.trim();
+  const company = document.getElementById('reg_company').value.trim();
+  const reason  = document.getElementById('reg_reason').value.trim();
+  if (!name || !email || !reason) { toast('Name, email and reason are required', 'err'); return; }
+  if (!/\S+@\S+\.\S+/.test(email)) { toast('Enter a valid email', 'err'); return; }
+  setBtnLoading('registerBtn', true);
+  try {
+    await api('register', { name, email, phone, company, reason });
+    toast('Registration submitted! Admin will review and send you credentials.', 'ok');
+    showAuthTab('login');
+    ['reg_name','reg_email','reg_phone','reg_company','reg_reason'].forEach(id => document.getElementById(id).value = '');
+  } catch(e) { toast(e.message, 'err'); }
+  finally { setBtnLoading('registerBtn', false, 'Submit request →'); }
+}
+
+function logout() {
+  clearToken();
+  currentUser = null;
+  affTab = 'pending'; adminTab = 'pending';
+  document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.style.display = ''; });
+  document.getElementById('authScreen').style.display = 'flex';
+  document.getElementById('authScreen').classList.add('active');
+  setRole('affiliate');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  AFFILIATE
+// ═══════════════════════════════════════════════════════════════════
+async function renderAffiliate() {
+  document.getElementById('affContent').innerHTML = loader();
+  const { leads } = await api('getLeads', { affiliateId: currentUser.id });
+  const pending   = leads.filter(l=>l.status==='pending');
+  const approved  = leads.filter(l=>l.status==='approved');
+  const submitted = leads.filter(l=>l.status==='submitted');
+
+  document.getElementById('tc-p').textContent = pending.length;
+  document.getElementById('tc-a').textContent = approved.length;
+  document.getElementById('tc-s').textContent = submitted.length;
+
+  document.getElementById('affStats').innerHTML = `
+    <div class="stat-card s-orange"><div class="stat-label">Pending Approval</div><div class="stat-val">${pending.length}</div></div>
+    <div class="stat-card s-green"><div class="stat-label">Approved</div><div class="stat-val">${approved.length}</div></div>
+    <div class="stat-card s-blue"><div class="stat-label">Submitted</div><div class="stat-val">${submitted.length}</div></div>`;
+
+  window._affLeads = leads;
+  renderAffContent(affTab);
+}
+
+function switchAffTab(tab, el) {
+  affTab = tab;
+  document.querySelectorAll('#affTabs .tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderAffContent(tab);
+}
+
+function renderAffContent(tab) {
+  const leads = window._affLeads || [];
+  const c = document.getElementById('affContent');
+  if (tab==='pending') {
+    const list = leads.filter(l=>l.status==='pending');
+    c.innerHTML = list.length ? `<div class="lead-list">${list.map(pendingRow).join('')}</div>` : emptyState('No pending leads — submit a new lead above');
+  } else if (tab==='approved') {
+    const list = leads.filter(l=>l.status==='approved');
+    c.innerHTML = list.length ? `<div class="lead-list">${list.map(approvedCard).join('')}</div>` : emptyState('No approved leads yet');
+  } else {
+    const list = leads.filter(l=>l.status==='submitted');
+    c.innerHTML = list.length ? `<div class="lead-list">${list.map(submittedCard).join('')}</div>` : emptyState('No submitted leads yet');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  ADMIN
+// ═══════════════════════════════════════════════════════════════════
+async function renderAdmin() {
+  document.getElementById('adminContent').innerHTML = loader();
+  const [{ leads }, { registrations }] = await Promise.all([
+    api('getLeads', {}),
+    api('getRegistrations', {}),
+  ]);
+  const pending   = leads.filter(l=>l.status==='pending');
+  const approved  = leads.filter(l=>l.status==='approved');
+  const submitted = leads.filter(l=>l.status==='submitted');
+  const pendingRegs = registrations.filter(r=>r.status==='pending');
+
+  document.getElementById('atc-p').textContent   = pending.length;
+  document.getElementById('atc-a').textContent   = approved.length;
+  document.getElementById('atc-s').textContent   = submitted.length;
+  document.getElementById('atc-all').textContent = leads.length;
+  document.getElementById('atc-reg').textContent = pendingRegs.length;
+
+  document.getElementById('adminStats').innerHTML = `
+    <div class="stat-card s-orange"><div class="stat-label">Pending</div><div class="stat-val">${pending.length}</div></div>
+    <div class="stat-card s-green"><div class="stat-label">Approved</div><div class="stat-val">${approved.length}</div></div>
+    <div class="stat-card s-blue"><div class="stat-label">Submitted</div><div class="stat-val">${submitted.length}</div></div>`;
+
+  window._adminLeads = leads;
+  window._adminRegs  = registrations;
+  renderAdminContent(adminTab);
+}
+
+function switchAdminTab(tab, el) {
+  adminTab = tab;
+  document.querySelectorAll('#adminTabs .tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderAdminContent(tab);
+}
+
+function renderAdminContent(tab) {
+  const leads = window._adminLeads || [];
+  const regs  = window._adminRegs  || [];
+  const c = document.getElementById('adminContent');
+  if (tab==='pending') {
+    const list = leads.filter(l=>l.status==='pending');
+    c.innerHTML = list.length ? `<div class="lead-list">${list.map(adminPendingRow).join('')}</div>` : emptyState('No pending leads');
+  } else if (tab==='approved') {
+    const list = leads.filter(l=>l.status==='approved');
+    c.innerHTML = list.length ? `<div class="lead-list">${list.map(l=>adminGenericRow(l,'approved')).join('')}</div>` : emptyState('No approved leads');
+  } else if (tab==='submitted') {
+    const list = leads.filter(l=>l.status==='submitted');
+    c.innerHTML = list.length ? `<div class="lead-list">${list.map(l=>submittedCard(l,true)).join('')}</div>` : emptyState('No submitted leads');
+  } else if (tab==='all') {
+    c.innerHTML = leads.length ? `<div class="lead-list">${leads.map(l=>adminGenericRow(l,l.status)).join('')}</div>` : emptyState('No leads yet');
+  } else if (tab==='registrations') {
+    c.innerHTML = renderRegistrationsPanel(regs);
+  } else if (tab==='users') {
+    renderUsersPanel(c);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  COMPONENTS
+// ═══════════════════════════════════════════════════════════════════
+function pendingRow(l) {
+  return `<div class="lead-card">
+    <div class="avatar">${initials(l.icpName)}</div>
+    <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.group} · Demo: ${fmtDate(l.demoDate)}</div></div>
+    <span class="badge badge-pending">Pending</span>
+  </div>`;
+}
+
+function approvedCard(l) {
+  return `<div class="prospect-card">
+    <div class="prospect-header">
+      <div class="avatar" style="background:rgba(21,146,79,.1);color:var(--green)">${initials(l.icpName)}</div>
+      <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.group} · Demo: ${fmtDate(l.demoDate)}</div></div>
+      <span class="badge badge-approved">Approved</span>
+    </div>
+    <button class="fill-btn" onclick="openLeadDetailsModal('${l.id}')">Fill prospect details &amp; submit to Sheets →</button>
+  </div>`;
+}
+
+function submittedCard(l, isAdmin=false) {
+  const d = l.details || {};
+  const prods = (d.products||[]).map(p=>`<span class="ptag">${p}</span>`).join('');
+  return `<div class="submitted-card">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="avatar" style="background:var(--blue-dim);color:var(--blue)">${initials(l.icpName)}</div>
+      <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.group}${isAdmin ? ' · <em>'+getAffiliateName(l.affiliateId)+'</em>' : ''}</div></div>
+      <span class="badge badge-submitted">Submitted</span>
+    </div>
+    <div class="submitted-details">
+      <div><div class="dl">Potential ARR</div><div class="dv" style="color:var(--orange)">₹${Number(d.potentialArr||0).toLocaleString('en-IN')}</div></div>
+      <div><div class="dl">Location</div><div class="dv">${d.location||'—'}</div></div>
+      <div><div class="dl">Rooftops</div><div class="dv">${d.numRooftops||'—'}</div></div>
+      <div><div class="dl">CRM</div><div class="dv">${d.crm||'—'}</div></div>
+      <div><div class="dl">Inventory</div><div class="dv">${d.totalInventory||'—'}</div></div>
+      <div><div class="dl">Demo date</div><div class="dv">${fmtDate(l.demoDate)}</div></div>
+      <div style="grid-column:1/-1"><div class="dl">Products pitched</div><div style="margin-top:4px">${prods||'—'}</div></div>
+    </div>
+  </div>`;
+}
+
+function adminPendingRow(l) {
+  return `<div class="lead-card">
+    <div class="avatar">${initials(l.icpName)}</div>
+    <div class="lead-info">
+      <div class="lead-name">${l.icpName} <span style="font-size:12px;color:var(--text2);font-weight:400">— ${l.icpEmail}</span></div>
+      <div class="lead-meta">${l.rooftop} / ${l.group} · Demo: ${fmtDate(l.demoDate)} · By: ${getAffiliateName(l.affiliateId)}</div>
+    </div>
+    <div class="lead-actions">
+      <button class="btn btn-success btn-sm" onclick="approveLead('${l.id}',this)">Approve</button>
+      <button class="btn btn-danger btn-sm"  onclick="rejectLead('${l.id}',this)">Reject</button>
+    </div>
+  </div>`;
+}
+
+function adminGenericRow(l, status) {
+  const bc = { pending:'badge-pending', approved:'badge-approved', submitted:'badge-submitted' }[status]||'badge-pending';
+  return `<div class="lead-card">
+    <div class="avatar">${initials(l.icpName)}</div>
+    <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${getAffiliateName(l.affiliateId)} · ${fmtDate(l.createdAt)}</div></div>
+    <span class="badge ${bc}">${status}</span>
+  </div>`;
+}
+
+function getAffiliateName(id) {
+  const u = (MOCK_DB.users || []).find(u=>u.id===id);
+  return u ? u.name : id;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  REGISTRATIONS PANEL
+// ═══════════════════════════════════════════════════════════════════
+function renderRegistrationsPanel(regs) {
+  const pending  = regs.filter(r=>r.status==='pending');
+  const resolved = regs.filter(r=>r.status!=='pending');
+  const pRows = pending.map(r => `
+    <div class="reg-card">
+      <div class="avatar">${initials(r.name)}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:600">${r.name} <span class="pending-pill">Pending</span></div>
+        <div style="font-size:12px;color:var(--text2)">${r.email}${r.phone?' · '+r.phone:''} · ${r.company||'—'}</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:3px;font-style:italic">"${r.reason}"</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-success btn-sm" onclick="openApproveRegModal('${r.id}','${r.name.replace(/'/g,"\\'")}','${r.email}')">Approve</button>
+        <button class="btn btn-danger btn-sm"  onclick="rejectReg('${r.id}',this)">Reject</button>
+      </div>
+    </div>`).join('');
+
+  const rRows = resolved.map(r => `
+    <div class="lead-card">
+      <div class="avatar">${initials(r.name)}</div>
+      <div class="lead-info"><div class="lead-name">${r.name}</div><div class="lead-meta">${r.email} · ${r.company||'—'}</div></div>
+      <span class="badge ${r.status==='approved'?'badge-approved':'badge-rejected'}">${r.status}</span>
+    </div>`).join('');
+
+  return `
+    <div class="card" style="margin-bottom:14px">
+      <div class="sec-head"><h3>Pending registrations <span style="font-size:13px;color:var(--text2);font-weight:400">${pending.length}</span></h3></div>
+      ${pending.length ? pRows : '<div style="color:var(--text3);font-size:13px;padding:8px 0">No pending registrations</div>'}
+    </div>
+    ${resolved.length ? `<div class="card"><div class="sec-head"><h3>Past registrations</h3></div><div class="lead-list">${rRows}</div></div>` : ''}`;
+}
+
+function openApproveRegModal(regId, name, email) {
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Approve registration</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="info-box">Approving <strong>${name}</strong> (${email}). Set a temporary password for them.</div>
+    <div class="fsec">
+      <div class="g2">
+        <div><label>Password *</label><input id="ap_pass" type="text" placeholder="Set temp password" value="Spyne@123"></div>
+        <div><label>Confirm</label><input id="ap_pass2" type="text" placeholder="Repeat password" value="Spyne@123"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-success" id="approveRegBtn" onclick="approveReg('${regId}','${name.replace(/'/g,"\\'")}')">Approve &amp; create account</button>
+    </div>`);
+}
+
+async function approveReg(regId, name) {
+  const p1 = document.getElementById('ap_pass').value.trim();
+  const p2 = document.getElementById('ap_pass2').value.trim();
+  if (!p1) { toast('Enter a password', 'err'); return; }
+  if (p1 !== p2) { toast('Passwords do not match', 'err'); return; }
+  setBtnLoading('approveRegBtn', true);
+  try {
+    await api('approveRegistration', { regId, password: p1 });
+    toast(`${name} approved and account created ✓`);
+    closeModal();
+    await renderAdmin();
+  } catch(e) { toast(e.message,'err'); }
+  finally { setBtnLoading('approveRegBtn', false, 'Approve & create account'); }
+}
+
+async function rejectReg(regId, btn) {
+  if (!confirm('Reject this registration request?')) return;
+  btn.disabled = true;
+  try {
+    await api('rejectRegistration', { regId });
+    toast('Registration rejected');
+    await renderAdmin();
+  } catch(e) { toast(e.message,'err'); btn.disabled=false; }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  USERS PANEL
+// ═══════════════════════════════════════════════════════════════════
+async function renderUsersPanel(container) {
+  container.innerHTML = loader('Loading users…');
+  const { users } = await api('getUsers', {});
+  const affiliates = users.filter(u=>u.role==='affiliate');
+  const admins     = users.filter(u=>u.role==='admin');
+
+  const rows = list => list.map(u => `
+    <div class="user-row">
+      <div class="avatar" style="background:#EAECEF;color:#6B7280">${initials(u.name)}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:500">${u.name}</div>
+        <div style="font-size:12px;color:var(--text2)">${u.email}</div>
+      </div>
+      <span class="role-pill ${u.role}">${u.role}</span>
+      ${u.id===currentUser.id
+        ? '<span style="font-size:11px;color:var(--text3);padding:0 8px">you</span>'
+        : `<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}','${u.name.replace(/'/g,"\\'")}',this)">Remove</button>`}
+    </div>`).join('');
+
+  container.innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div class="sec-head"><h3>Affiliates <span style="font-size:13px;color:var(--text2);font-weight:400">${affiliates.length}</span></h3>
+        <button class="btn btn-primary btn-sm" onclick="openAddUserModal('affiliate')">+ Add affiliate</button>
+      </div>
+      ${affiliates.length ? rows(affiliates) : '<div style="color:var(--text3);font-size:13px;padding:8px 0">No affiliates yet</div>'}
+    </div>
+    <div class="card">
+      <div class="sec-head"><h3>Admins <span style="font-size:13px;color:var(--text2);font-weight:400">${admins.length}</span></h3>
+        <button class="btn btn-sm" onclick="openAddUserModal('admin')">+ Add admin</button>
+      </div>
+      ${rows(admins)}
+    </div>`;
+}
+
+function openAddUserModal(role) {
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Add ${role}</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fsec">
+      <div class="g2" style="margin-bottom:12px">
+        <div><label>Full name *</label><input id="nu_name" placeholder="Full name"></div>
+        <div><label>Email *</label><input id="nu_email" type="email" placeholder="email@company.com"></div>
+      </div>
+      <div><label>Password *</label><input id="nu_pass" type="text" placeholder="Set a password" value="Spyne@123"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="addUserBtn" onclick="addUser('${role}')">Add ${role}</button>
+    </div>`);
+}
+
+async function addUser(role) {
+  const name  = document.getElementById('nu_name').value.trim();
+  const email = document.getElementById('nu_email').value.trim().toLowerCase();
+  const pass  = document.getElementById('nu_pass').value.trim();
+  if (!name||!email||!pass) { toast('All fields required','err'); return; }
+  setBtnLoading('addUserBtn', true);
+  try {
+    await api('addUser', { name, email, pass, role });
+    toast(`${name} added as ${role} ✓`);
+    closeModal();
+    const c = document.getElementById('adminContent');
+    renderUsersPanel(c);
+  } catch(e) { toast(e.message,'err'); }
+  finally { setBtnLoading('addUserBtn', false, 'Add '+role); }
+}
+
+async function deleteUser(userId, name, btn) {
+  if (!confirm(`Remove ${name}?`)) return;
+  btn.disabled = true;
+  try {
+    await api('deleteUser', { userId });
+    toast(`${name} removed`);
+    const c = document.getElementById('adminContent');
+    renderUsersPanel(c);
+  } catch(e) { toast(e.message,'err'); btn.disabled=false; }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  LEAD ACTIONS
+// ═══════════════════════════════════════════════════════════════════
+async function approveLead(leadId, btn) {
+  btn.disabled = true;
+  try {
+    await api('updateLeadStatus', { leadId, status:'approved' });
+    const l = (window._adminLeads||[]).find(x=>x.id===leadId);
+    if (l) l.status = 'approved';
+    toast(`${l?.icpName||'Lead'} approved ✓`);
+    await renderAdmin();
+  } catch(e) { toast(e.message,'err'); btn.disabled=false; }
+}
+
+async function rejectLead(leadId, btn) {
+  if (!confirm('Reject and remove this lead?')) return;
+  btn.disabled = true;
+  try {
+    await api('updateLeadStatus', { leadId, status:'rejected' });
+    window._adminLeads = (window._adminLeads||[]).filter(x=>x.id!==leadId);
+    toast('Lead rejected');
+    await renderAdmin();
+  } catch(e) { toast(e.message,'err'); btn.disabled=false; }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  SUBMIT LEAD MODAL
+// ═══════════════════════════════════════════════════════════════════
+function openSubmitModal() {
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Submit lead for approval</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fsec">
+      <div class="fsec-title">Dealership details</div>
+      <div class="g2">
+        <div><label>Rooftop name *</label><input id="f_rooftop" placeholder="Dealership name"></div>
+        <div><label>Group name</label><input id="f_group" placeholder="Parent group"></div>
+      </div>
+    </div>
+    <div class="fsec">
+      <div class="fsec-title">ICP details</div>
+      <div class="g2">
+        <div><label>ICP name</label><input id="f_icpName" placeholder="Full name"></div>
+        <div><label>ICP email</label><input id="f_icpEmail" type="email" placeholder="icp@company.com"></div>
+      </div>
+    </div>
+    <div class="fsec">
+      <div class="fsec-title">Demo</div>
+      <div style="max-width:220px"><label>Demo date</label><input id="f_demoDate" type="date"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="submitLeadBtn" onclick="submitApproval()">Submit for approval →</button>
+    </div>`);
+}
+
+async function submitApproval() {
+  const name   = document.getElementById('f_icpName').value.trim();
+  const email  = document.getElementById('f_icpEmail').value.trim();
+  const rooftop = document.getElementById('f_rooftop').value.trim();
+  const group  = document.getElementById('f_group').value.trim();
+  const date   = document.getElementById('f_demoDate').value;
+  if (!rooftop) { toast('Rooftop name is required','err'); return; }
+  setBtnLoading('submitLeadBtn', true);
+  try {
+    await api('submitLead', { icpName:name, icpEmail:email, rooftop, group:group||rooftop, demoDate:date, affiliateId:currentUser.id });
+    toast('Lead submitted for approval ✓');
+    closeModal();
+    await renderAffiliate();
+  } catch(e) { toast(e.message,'err'); }
+  finally { setBtnLoading('submitLeadBtn', false, 'Submit for approval →'); }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  PROSPECT DETAILS MODAL
+// ═══════════════════════════════════════════════════════════════════
+const PRODUCTS  = ['Images','Videos','360 Spin','Vini - Sales Inbound','Vini - Sales Outbound','Vini - Service Inbound','Vini - Service Outbound'];
+const LOCATIONS = ['Mumbai','Delhi NCR','Bengaluru','Chennai','Hyderabad','Pune','Ahmedabad','Kolkata','Jaipur','Chandigarh','Lucknow','Other'];
+
+function openLeadDetailsModal(id) {
+  const l = (window._affLeads||[]).find(x=>x.id===id);
+  if (!l) { toast('Lead not found','err'); return; }
+  selProds = (l.details?.products||[]).slice();
+  const prodHtml = PRODUCTS.map(p=>`<button class="prod-tag${selProds.includes(p)?' sel':''}" onclick="toggleProd(this,'${p}')">${p}</button>`).join('');
+  const v = l.details || {};
+
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Prospect details</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="fsec">
+      <div class="fsec-title">Deal info</div>
+      <div class="g2" style="margin-bottom:12px">
+        <div><label>Stage</label><input value="Demo Scheduled" readonly></div>
+        <div><label>Demo date *</label><input id="d_demoDate" type="date" value="${v.demoDate||l.demoDate||''}"></div>
+      </div>
+      <div class="g2">
+        <div><label>Potential ARR (₹) *</label><input id="d_arr" type="number" placeholder="e.g. 120000" value="${v.potentialArr||''}"></div>
+        <div><label>Location *</label>
+          <select id="d_location">
+            <option value="">Select city</option>
+            ${LOCATIONS.map(c=>`<option${v.location===c?' selected':''}>${c}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="fsec-title">ICP contact <span style="font-size:10px;color:var(--orange);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-left:6px">required</span></div>
+      <div class="g2" style="margin-bottom:12px">
+        <div><label>ICP name *</label><input id="d_icpName" value="${v.icpName||l.icpName||''}"></div>
+        <div><label>ICP email *</label><input id="d_icpEmail" type="email" value="${v.icpEmail||l.icpEmail||''}"></div>
+      </div>
+      <div class="g2">
+        <div><label>ICP phone *</label><input id="d_icpPhone" placeholder="+91 98xxx xxxxx" value="${v.icpPhone||''}"></div>
+        <div></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="fsec-title">Dealership details</div>
+      <div class="g2" style="margin-bottom:12px">
+        <div><label>Rooftop name</label><input id="d_rooftop" value="${v.rooftopName||l.rooftop||''}"></div>
+        <div><label>Group name</label><input id="d_group" value="${v.groupName||l.group||''}"></div>
+      </div>
+      <div class="g3">
+        <div><label>No. of rooftops</label><input id="d_nrooftops" type="number" placeholder="3" value="${v.numRooftops||''}"></div>
+        <div><label>Total inventory</label><input id="d_inventory" type="number" placeholder="200" value="${v.totalInventory||''}"></div>
+        <div><label>CRM (for Vini)</label><input id="d_crm" placeholder="VinSolutions" value="${v.crm||''}"></div>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="fsec-title">Products pitched <span style="font-size:10px;color:var(--orange);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-left:6px">required</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:2px" id="prodTagsWrap">${prodHtml}</div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="submitDetailsBtn" onclick="submitLeadDetails('${id}')">Submit to Google Sheets →</button>
+    </div>`);
+}
+
+function toggleProd(el, val) {
+  el.classList.toggle('sel');
+  selProds = selProds.includes(val) ? selProds.filter(p=>p!==val) : [...selProds, val];
+}
+
+async function submitLeadDetails(leadId) {
+  const demoDate  = document.getElementById('d_demoDate').value;
+  const arr       = parseInt(document.getElementById('d_arr').value)||0;
+  const location  = document.getElementById('d_location').value;
+  const icpName   = document.getElementById('d_icpName').value.trim();
+  const icpEmail  = document.getElementById('d_icpEmail').value.trim();
+  const icpPhone  = document.getElementById('d_icpPhone').value.trim();
+
+  if (!demoDate)             { toast('Demo date is required','err'); return; }
+  if (!arr)                  { toast('Potential ARR is required','err'); return; }
+  if (!location)             { toast('Location is required','err'); return; }
+  if (!icpName)              { toast('ICP name is required','err'); return; }
+  if (!icpEmail)             { toast('ICP email is required','err'); return; }
+  if (!icpPhone)             { toast('ICP phone is required','err'); return; }
+  if (selProds.length === 0) { toast('Please select at least one product pitched','err'); return; }
+
+  const details = {
+    stage:         'Demo Scheduled',
+    demoDate,
+    potentialArr:  arr,
+    location,
+    icpName,
+    icpEmail,
+    icpPhone,
+    rooftopName:   document.getElementById('d_rooftop').value,
+    groupName:     document.getElementById('d_group').value,
+    numRooftops:   document.getElementById('d_nrooftops').value,
+    totalInventory:document.getElementById('d_inventory').value,
+    crm:           document.getElementById('d_crm').value,
+    products:      [...selProds],
+  };
+  setBtnLoading('submitDetailsBtn', true);
+  toast('Saving…','load');
+  try {
+    await api('submitLeadDetails', { leadId, details, affiliateName: currentUser.name, affiliateEmail: currentUser.email });
+    toastClear();
+    toast('Submitted to Google Sheets ✓');
+    closeModal();
+    await renderAffiliate();
+  } catch(e) { toastClear(); toast(e.message,'err'); }
+  finally { setBtnLoading('submitDetailsBtn', false, 'Submit to Google Sheets →'); }
+}
+
+// ════ INIT ════
+setRole('affiliate');
+</script>
+</body>
+</html>
