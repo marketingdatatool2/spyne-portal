@@ -1,9 +1,3 @@
-/**
- * Migration script — run once to set up the database.
- * Usage:  node server/db/migrate.js
- * Railway: set as a one-off command, or it auto-runs via the start script check.
- */
-
 require('dotenv').config();
 const { query, pool } = require('./pool');
 const bcrypt = require('bcryptjs');
@@ -124,10 +118,16 @@ async function migrate() {
   }
 
   console.log('🎉 Migration complete!');
-  await pool.end();
 }
 
-migrate().catch(err => {
-  console.error('❌ Migration failed:', err.message);
-  process.exit(1);
-});
+module.exports = { migrate };
+
+// Allow running directly: node server/db/migrate.js
+if (require.main === module) {
+  migrate()
+    .catch(err => {
+      console.error('❌ Migration failed:', err.message);
+      process.exit(1);
+    })
+    .finally(() => pool.end());
+}

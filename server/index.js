@@ -4,6 +4,7 @@ const cors      = require('cors');
 const rateLimit = require('express-rate-limit');
 const path      = require('path');
 const { pool }  = require('./db/pool');
+const { migrate } = require('./db/migrate');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
@@ -62,12 +63,6 @@ app.listen(PORT, async () => {
 
   // Auto-run migrations on startup in production
   if (process.env.NODE_ENV === 'production' || process.env.AUTO_MIGRATE === 'true') {
-    try {
-      console.log('🔄  Running auto-migration...');
-      const { execSync } = require('child_process');
-      execSync('node server/db/migrate.js', { stdio: 'inherit' });
-    } catch (e) {
-      console.error('⚠️  Migration warning:', e.message);
-    }
+    migrate().catch(e => console.error('⚠️  Migration warning:', e.message));
   }
 });
