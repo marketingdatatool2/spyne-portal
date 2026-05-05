@@ -650,7 +650,7 @@ function adminPendingRow(l) {
     <div class="avatar">${initials(l.icpName)}</div>
     <div class="lead-info">
       <div class="lead-name">${l.icpName} <span style="font-size:12px;color:var(--text2);font-weight:400">— ${l.icpEmail}</span></div>
-      <div class="lead-meta">${l.rooftop} / ${l.group} · Demo: ${fmtDate(l.demoDate)} · By: ${getAffiliateName(l.affiliateId)}</div>
+      <div class="lead-meta">${l.rooftop} / ${l.group} · Demo: ${fmtDate(l.demoDate)} · By: ${l.affiliateName||l.affiliateId}</div>
     </div>
     <div class="lead-actions">
       <button class="btn btn-success btn-sm" onclick="approveLead('${l.id}',this)">Approve</button>
@@ -663,14 +663,14 @@ function adminGenericRow(l, status) {
   const bc = { pending:'badge-pending', approved:'badge-approved', submitted:'badge-submitted' }[status]||'badge-pending';
   return `<div class="lead-card">
     <div class="avatar">${initials(l.icpName)}</div>
-    <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${getAffiliateName(l.affiliateId)} · ${fmtDate(l.createdAt)}</div></div>
+    <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.affiliateName||l.affiliateId} · ${fmtDate(l.createdAt)}</div></div>
     <span class="badge ${bc}">${status}</span>
   </div>`;
 }
 
 function getAffiliateName(id) {
-  const u = (MOCK_DB.users || []).find(u=>u.id===id);
-  return u ? u.name : id;
+  const l = (window._adminLeads || []).find(l => l.affiliateId === id);
+  return l ? (l.affiliateName || id) : id;
 }
 
 // ═══════════════════════════════════════════════════════════════════
