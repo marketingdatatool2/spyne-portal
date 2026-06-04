@@ -14,6 +14,8 @@ router.get('/', requireAdmin, async (req, res, next) => {
       email:     r.email,
       phone:     r.phone,
       company:   r.company,
+      city:      r.city,
+      state:     r.state,
       reason:    r.reason,
       status:    r.status,
       createdAt: r.created_at,
@@ -40,13 +42,13 @@ router.post('/:id/approve', requireAdmin, async (req, res, next) => {
       return res.status(409).json({ error: 'An account with this email already exists' });
     }
 
-    // Create user
+    // Create user (carry over all registration fields including city/state)
     const hash = await bcrypt.hash(password, 12);
     const id   = generateId('usr');
     await query(
-      `INSERT INTO users (id, name, email, password_hash, role, status, phone, company)
-       VALUES ($1, $2, $3, $4, 'affiliate', 'active', $5, $6)`,
-      [id, reg.name, reg.email, hash, reg.phone || '', reg.company || '']
+      `INSERT INTO users (id, name, email, password_hash, role, status, phone, company, city, state)
+       VALUES ($1, $2, $3, $4, 'affiliate', 'active', $5, $6, $7, $8)`,
+      [id, reg.name, reg.email, hash, reg.phone || '', reg.company || '', reg.city || '', reg.state || '']
     );
 
     // Mark approved

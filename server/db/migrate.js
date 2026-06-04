@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '../../.env') });
 const { query, pool } = require('./pool');
 const bcrypt = require('bcryptjs');
 
@@ -16,10 +16,18 @@ async function migrate() {
       status        TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive')),
       phone         TEXT DEFAULT '',
       company       TEXT DEFAULT '',
+      city          TEXT DEFAULT '',
+      state         TEXT DEFAULT '',
       created_at    TIMESTAMPTZ DEFAULT NOW(),
       updated_at    TIMESTAMPTZ DEFAULT NOW()
     )
   `);
+
+  // Idempotent column additions for existing deployments
+  await query(`ALTER TABLE users         ADD COLUMN IF NOT EXISTS city  TEXT DEFAULT ''`);
+  await query(`ALTER TABLE users         ADD COLUMN IF NOT EXISTS state TEXT DEFAULT ''`);
+  await query(`ALTER TABLE registrations ADD COLUMN IF NOT EXISTS city  TEXT DEFAULT ''`);
+  await query(`ALTER TABLE registrations ADD COLUMN IF NOT EXISTS state TEXT DEFAULT ''`);
 
   // ── Leads ────────────────────────────────────────────────────────
   await query(`
@@ -57,9 +65,20 @@ async function migrate() {
       icp_phone        TEXT DEFAULT '',
       location         TEXT DEFAULT '',
       products         TEXT DEFAULT '',
+      arr_sales        NUMERIC DEFAULT 0,
+      expected_closure TEXT DEFAULT '',
+      arr_closed       NUMERIC DEFAULT 0,
+      closed_on        TEXT DEFAULT '',
+      product_closed   TEXT DEFAULT '',
       created_at       TIMESTAMPTZ DEFAULT NOW()
     )
   `);
+  // Idempotent column additions for existing deployments
+  await query(`ALTER TABLE deals ADD COLUMN IF NOT EXISTS arr_sales        NUMERIC DEFAULT 0`);
+  await query(`ALTER TABLE deals ADD COLUMN IF NOT EXISTS expected_closure TEXT    DEFAULT ''`);
+  await query(`ALTER TABLE deals ADD COLUMN IF NOT EXISTS arr_closed       NUMERIC DEFAULT 0`);
+  await query(`ALTER TABLE deals ADD COLUMN IF NOT EXISTS closed_on        TEXT    DEFAULT ''`);
+  await query(`ALTER TABLE deals ADD COLUMN IF NOT EXISTS product_closed   TEXT    DEFAULT ''`);
 
   // ── Registrations ────────────────────────────────────────────────
   await query(`
@@ -69,6 +88,8 @@ async function migrate() {
       email       TEXT NOT NULL,
       phone       TEXT DEFAULT '',
       company     TEXT DEFAULT '',
+      city        TEXT DEFAULT '',
+      state       TEXT DEFAULT '',
       reason      TEXT NOT NULL,
       status      TEXT NOT NULL DEFAULT 'pending'
                     CHECK (status IN ('pending','approved','rejected')),

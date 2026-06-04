@@ -49,7 +49,7 @@ router.post('/login', async (req, res, next) => {
 // POST /api/auth/register
 router.post('/register', async (req, res, next) => {
   try {
-    const { name, email, phone, company, reason } = req.body;
+    const { name, email, phone, company, city, state, reason } = req.body;
     if (!name || !email || !reason) {
       return res.status(400).json({ error: 'Name, email and reason are required' });
     }
@@ -75,9 +75,9 @@ router.post('/register', async (req, res, next) => {
 
     const id = generateId('reg');
     await query(
-      `INSERT INTO registrations (id, name, email, phone, company, reason)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
-      [id, name.trim(), clean, phone || '', company || '', reason.trim()]
+      `INSERT INTO registrations (id, name, email, phone, company, city, state, reason)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [id, name.trim(), clean, phone || '', company || '', city || '', state || '', reason.trim()]
     );
     await writeLog(query, 'register', clean, `New registration from ${name}`);
 

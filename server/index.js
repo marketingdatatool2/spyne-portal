@@ -1,4 +1,4 @@
-require('dotenv').config();
+require('dotenv').config({ path: require('path').join(__dirname, '../.env') });
 const express   = require('express');
 const cors      = require('cors');
 const rateLimit = require('express-rate-limit');
@@ -35,6 +35,7 @@ app.use('/api/auth',          require('./routes/auth'));
 app.use('/api/leads',         require('./routes/leads'));
 app.use('/api/users',         require('./routes/users'));
 app.use('/api/registrations', require('./routes/registrations'));
+app.use('/api/logs',          require('./routes/logs'));
 
 // ── Health check ────────────────────────────────────────────────────
 app.get('/api/health', async (req, res) => {

@@ -31,6 +31,8 @@
   --amber: #B87000;
   --amber-dim: rgba(184,112,0,0.1);
   --r: 10px; --rl: 14px; --rxl: 20px;
+  --teal: #0891B2; --teal-dim: rgba(8,145,178,.1); --teal-border: rgba(8,145,178,.25);
+  --gold: #B45309; --gold-dim: rgba(180,83,9,.1);  --gold-border: rgba(180,83,9,.25);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:15px}
@@ -72,7 +74,10 @@ label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bot
 .badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
 .badge-pending{background:var(--amber-dim);color:var(--amber)}
 .badge-approved{background:var(--green-dim);color:var(--green)}
-.badge-submitted{background:var(--blue-dim);color:var(--blue)}
+.badge-submitted,.badge-demo-scheduled{background:var(--blue-dim);color:var(--blue)}
+.badge-demo-accepted{background:var(--teal-dim);color:var(--teal)}
+.badge-drop-off,.badge-closed-lost{background:var(--red-dim);color:var(--red)}
+.badge-contract-closed{background:var(--gold-dim);color:var(--gold)}
 
 /* screens */
 .screen{display:none;min-height:100vh}
@@ -129,15 +134,35 @@ label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bot
 .tab-count{display:inline-flex;align-items:center;justify-content:center;background:var(--bg4);color:var(--text2);width:18px;height:18px;border-radius:99px;font-size:10px;font-weight:600;margin-left:4px}
 .tab.active .tab-count{background:var(--orange-dim);color:var(--orange)}
 
+/* ── TAB TOOLTIPS ── */
+.tab[data-tip]{position:relative}
+.tab[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#1A1C20;color:#F0F0F0;font-size:11.5px;font-weight:400;line-height:1.55;padding:8px 13px;border-radius:9px;white-space:normal;width:230px;text-align:center;z-index:500;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.tab[data-tip]::before{content:'';position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);border:5px solid transparent;border-bottom-color:#1A1C20;z-index:500;pointer-events:none;opacity:0;transition:opacity .15s}
+.tab[data-tip]:hover::after,.tab[data-tip]:hover::before{opacity:1}
+
+/* ── FILTER BAR ── */
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:12px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);margin-bottom:12px}
+.filter-group{display:flex;flex-direction:column;gap:4px;min-width:130px}
+.filter-group label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.filter-group input,.filter-group select{padding:6px 10px;font-size:12px;width:100%}
+.filter-sep{font-size:12px;color:var(--text3);padding-bottom:6px}
+.filter-clear{align-self:flex-end;padding:6px 12px;font-size:12px}
+
 /* ── LEAD CARDS ── */
-.lead-list{display:flex;flex-direction:column;gap:9px}
-.lead-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:13px 16px;display:flex;align-items:center;gap:13px;transition:border-color .15s}
-.lead-card:hover{border-color:var(--border2)}
-.avatar{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:'Space Grotesk',sans-serif;background:var(--bg4);color:var(--text2);border:1px solid var(--border)}
+.lead-list{display:flex;flex-direction:column;gap:8px}
+.lead-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:border-color .15s,box-shadow .15s;cursor:pointer}
+.lead-card:hover{border-color:var(--orange-border);box-shadow:0 2px 12px rgba(255,107,0,.07)}
+.lc-top{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.lc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);background:var(--bg3)}
+.lc-field{padding:8px 16px;border-right:1px solid var(--border)}
+.lc-field:last-child{border-right:none}
+.lc-fl{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.lc-fv{font-size:12px;color:var(--text);font-weight:500}
+.avatar{width:36px;height:36px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:'Space Grotesk',sans-serif;background:var(--bg4);color:var(--text2);border:1px solid var(--border)}
 .lead-info{flex:1;min-width:0}
-.lead-name{font-size:14px;font-weight:600}
-.lead-meta{font-size:12px;color:var(--text2);margin-top:1px}
-.lead-actions{display:flex;align-items:center;gap:7px}
+.lead-name{font-size:13px;font-weight:600}
+.lead-meta{font-size:11px;color:var(--text2);margin-top:1px}
+.lead-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
 
 /* approved / submitted */
 .prospect-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--rl);padding:15px;transition:border-color .15s}
@@ -250,6 +275,15 @@ label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bot
         <div class="form-row"><label>Phone</label><input id="reg_phone" placeholder="+91 98xxx xxxxx"></div>
         <div class="form-row"><label>Company</label><input id="reg_company" placeholder="Your company"></div>
       </div>
+      <div class="g2" style="margin-bottom:13px">
+        <div class="form-row"><label>City</label><input id="reg_city" placeholder="e.g. Mumbai"></div>
+        <div class="form-row"><label>State</label>
+          <select id="reg_state">
+            <option value="">Select state…</option>
+            <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman &amp; Nicobar Islands</option><option>Chandigarh</option><option>Dadra &amp; Nagar Haveli</option><option>Delhi</option><option>Jammu &amp; Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+          </select>
+        </div>
+      </div>
       <div class="form-row"><label>Why do you want to join? *</label><textarea id="reg_reason" rows="2" placeholder="Brief note about your background…" style="resize:vertical"></textarea></div>
       <button class="btn btn-primary btn-full" id="registerBtn" onclick="doRegister()" style="margin-top:6px">Submit request →</button>
       <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--text2)">Already have an account? <button class="link-btn" onclick="showAuthTab('login')">Sign in</button></div>
@@ -271,10 +305,13 @@ label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bot
   </div>
   <div class="main">
     <div class="stats-grid" id="affStats"></div>
-    <div class="tabs" id="affTabs">
-      <button class="tab active" onclick="switchAffTab('pending',this)">Pending <span class="tab-count" id="tc-p">0</span></button>
-      <button class="tab" onclick="switchAffTab('approved',this)">Approved <span class="tab-count" id="tc-a">0</span></button>
-      <button class="tab" onclick="switchAffTab('submitted',this)">Submitted <span class="tab-count" id="tc-s">0</span></button>
+    <div class="tabs" id="affTabs" style="overflow:visible">
+      <button class="tab active" data-tip="Pending for approval from Spyne. Your lead has been submitted and is awaiting review by the Spyne team." onclick="switchAffTab('pending',this)">Pending <span class="tab-count" id="tc-p">0</span></button>
+      <button class="tab" data-tip="Approved by Spyne. Please fill in ICP details so an AE can be assigned and demo scheduled." onclick="switchAffTab('approved',this)">Approved <span class="tab-count" id="tc-a">0</span></button>
+      <button class="tab" data-tip="Demo has been scheduled with the prospect. Waiting for the demo to take place." onclick="switchAffTab('demoScheduled',this)">Demo Scheduled <span class="tab-count" id="tc-ds">0</span></button>
+      <button class="tab" data-tip="SAL — Sales Accepted Lead. The AE has accepted this deal after the demo and is actively pursuing it." onclick="switchAffTab('demoAccepted',this)">Demo Accepted <span class="tab-count" id="tc-da">0</span></button>
+      <button class="tab" data-tip="Contract signed and deal closed! 🎉 Your commission is on its way." onclick="switchAffTab('contractClosed',this)">Contract Closed <span class="tab-count" id="tc-cc">0</span></button>
+      <button class="tab" data-tip="Deals that did not convert and have been marked as lost." onclick="switchAffTab('closedLost',this)">Closed Lost <span class="tab-count" id="tc-cl">0</span></button>
     </div>
     <div id="affContent"></div>
   </div>
@@ -296,10 +333,14 @@ label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bot
     <div class="tabs" id="adminTabs">
       <button class="tab active" onclick="switchAdminTab('pending',this)">Pending <span class="tab-count" id="atc-p">0</span></button>
       <button class="tab" onclick="switchAdminTab('approved',this)">Approved <span class="tab-count" id="atc-a">0</span></button>
-      <button class="tab" onclick="switchAdminTab('submitted',this)">Submitted <span class="tab-count" id="atc-s">0</span></button>
-      <button class="tab" onclick="switchAdminTab('all',this)">All leads <span class="tab-count" id="atc-all">0</span></button>
+      <button class="tab" onclick="switchAdminTab('demoScheduled',this)">Demo Scheduled <span class="tab-count" id="atc-ds">0</span></button>
+      <button class="tab" onclick="switchAdminTab('demoAccepted',this)">Demo Accepted <span class="tab-count" id="atc-da">0</span></button>
+      <button class="tab" onclick="switchAdminTab('contractClosed',this)">Contract Closed <span class="tab-count" id="atc-cc">0</span></button>
+      <button class="tab" onclick="switchAdminTab('closedLost',this)">Closed Lost <span class="tab-count" id="atc-cl">0</span></button>
+      <button class="tab" onclick="switchAdminTab('all',this)">All Leads <span class="tab-count" id="atc-all">0</span></button>
       <button class="tab" onclick="switchAdminTab('registrations',this)">Registrations <span class="tab-count" id="atc-reg">0</span></button>
       <button class="tab" onclick="switchAdminTab('users',this)">Users</button>
+      <button class="tab" onclick="switchAdminTab('logs',this)">Activity Logs</button>
     </div>
     <div id="adminContent"></div>
   </div>
@@ -329,6 +370,7 @@ let loginRole   = 'affiliate';
 let affTab      = 'pending';
 let adminTab    = 'pending';
 let selProds    = [];
+let filters     = { demoFrom:'', demoTo:'', createdFrom:'', createdTo:'', affiliate:'', ae:'' };
 
 // ═══════════════════════════════════════════════════════════════════
 //  API WRAPPER — real REST calls to Express backend
@@ -362,6 +404,16 @@ async function api(action, payload = {}) {
       return apiFetch('POST', `/api/leads/${payload.leadId}/details`, { details: payload.details });
     case 'updateLeadStatus':
       return apiFetch('PATCH', `/api/leads/${payload.leadId}/status`, { status: payload.status });
+    case 'editLead':
+      return apiFetch('PATCH', `/api/leads/${payload.leadId}`, payload.data);
+    case 'editUser':
+      return apiFetch('PATCH', `/api/users/${payload.userId}`, payload.data);
+    case 'deleteLead':
+      return apiFetch('DELETE', `/api/leads/${payload.leadId}`);
+    case 'updateDealStage':
+      return apiFetch('PATCH', `/api/leads/${payload.leadId}/deal-stage`, payload.data);
+    case 'getLogs':
+      return apiFetch('GET', '/api/logs');
 
     // Users
     case 'getUsers':
@@ -391,6 +443,7 @@ async function api(action, payload = {}) {
 // ═══════════════════════════════════════════════════════════════════
 function initials(n) { return (n||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2); }
 function fmtDate(d) { if(!d) return '—'; try { return new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); } catch(e){ return d; } }
+function fmtDateTime(d) { if(!d) return '—'; try { const dt=new Date(d); return dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' '+dt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); } catch(e){ return d; } }
 
 function toast(msg, type='ok') {
   const icons = { ok:'✓', err:'✕', info:'◎', load:'⟳' };
@@ -475,15 +528,18 @@ async function doRegister() {
   const email   = document.getElementById('reg_email').value.trim().toLowerCase();
   const phone   = document.getElementById('reg_phone').value.trim();
   const company = document.getElementById('reg_company').value.trim();
+  const city    = document.getElementById('reg_city').value.trim();
+  const state   = document.getElementById('reg_state').value;
   const reason  = document.getElementById('reg_reason').value.trim();
   if (!name || !email || !reason) { toast('Name, email and reason are required', 'err'); return; }
   if (!/\S+@\S+\.\S+/.test(email)) { toast('Enter a valid email', 'err'); return; }
   setBtnLoading('registerBtn', true);
   try {
-    await api('register', { name, email, phone, company, reason });
+    await api('register', { name, email, phone, company, city, state, reason });
     toast('Registration submitted! Admin will review and send you credentials.', 'ok');
     showAuthTab('login');
-    ['reg_name','reg_email','reg_phone','reg_company','reg_reason'].forEach(id => document.getElementById(id).value = '');
+    ['reg_name','reg_email','reg_phone','reg_company','reg_city','reg_reason'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('reg_state').value = '';
   } catch(e) { toast(e.message, 'err'); }
   finally { setBtnLoading('registerBtn', false, 'Submit request →'); }
 }
@@ -492,6 +548,8 @@ function logout() {
   clearToken();
   currentUser = null;
   affTab = 'pending'; adminTab = 'pending';
+  filters = { demoFrom:'', demoTo:'', createdFrom:'', createdTo:'', affiliate:'', ae:'' };
+  window._affQ = ''; window._adminQ = '';
   document.querySelectorAll('.screen').forEach(s => { s.classList.remove('active'); s.style.display = ''; });
   document.getElementById('authScreen').style.display = 'flex';
   document.getElementById('authScreen').classList.add('active');
@@ -501,21 +559,40 @@ function logout() {
 // ═══════════════════════════════════════════════════════════════════
 //  AFFILIATE
 // ═══════════════════════════════════════════════════════════════════
+function affStage(l, stage) {
+  if (stage==='demoScheduled')  return l.status==='submitted' && (l.details?.stage==='Demo Scheduled'||!l.details?.stage);
+  if (stage==='demoAccepted')   return l.status==='submitted' && (l.details?.stage==='Demo Accepted'||l.details?.stage==='In Discussion');
+  if (stage==='closedLost')     return l.status==='submitted' && l.details?.stage==='Closed Lost';
+  if (stage==='contractClosed') return l.status==='submitted' && l.details?.stage==='Contract Closed';
+  return false;
+}
+
 async function renderAffiliate() {
   document.getElementById('affContent').innerHTML = loader();
   const { leads } = await api('getLeads', { affiliateId: currentUser.id });
-  const pending   = leads.filter(l=>l.status==='pending');
-  const approved  = leads.filter(l=>l.status==='approved');
-  const submitted = leads.filter(l=>l.status==='submitted');
+  const pending        = leads.filter(l=>l.status==='pending');
+  const approved       = leads.filter(l=>l.status==='approved');
+  const demoScheduled  = leads.filter(l=>affStage(l,'demoScheduled'));
+  const demoAccepted   = leads.filter(l=>affStage(l,'demoAccepted'));
+  const contractClosed = leads.filter(l=>affStage(l,'contractClosed'));
+  const closedLost     = leads.filter(l=>affStage(l,'closedLost'));
 
-  document.getElementById('tc-p').textContent = pending.length;
-  document.getElementById('tc-a').textContent = approved.length;
-  document.getElementById('tc-s').textContent = submitted.length;
+  document.getElementById('tc-p').textContent  = pending.length;
+  document.getElementById('tc-a').textContent  = approved.length;
+  document.getElementById('tc-ds').textContent = demoScheduled.length;
+  document.getElementById('tc-da').textContent = demoAccepted.length;
+  document.getElementById('tc-cc').textContent = contractClosed.length;
+  document.getElementById('tc-cl').textContent = closedLost.length;
+
+  const closedArr = contractClosed.reduce((s,l)=>s+Number(l.details?.arrClosed||0),0);
 
   document.getElementById('affStats').innerHTML = `
     <div class="stat-card s-orange"><div class="stat-label">Pending Approval</div><div class="stat-val">${pending.length}</div></div>
     <div class="stat-card s-green"><div class="stat-label">Approved</div><div class="stat-val">${approved.length}</div></div>
-    <div class="stat-card s-blue"><div class="stat-label">Submitted</div><div class="stat-val">${submitted.length}</div></div>`;
+    <div class="stat-card s-blue"><div class="stat-label">Demo Scheduled</div><div class="stat-val">${demoScheduled.length}</div></div>
+    <div class="stat-card" style="border-top:2.5px solid var(--teal)"><div class="stat-label">Demo Accepted</div><div class="stat-val" style="color:var(--teal)">${demoAccepted.length}</div></div>
+    <div class="stat-card" style="border-top:2.5px solid var(--red)"><div class="stat-label">Closed Lost</div><div class="stat-val" style="color:var(--red)">${closedLost.length}</div></div>
+    <div class="stat-card" style="border-top:2.5px solid var(--gold)"><div class="stat-label">Closed ARR</div><div class="stat-val" style="color:var(--gold);font-size:${closedArr>0?'18':'32'}px">${closedArr>0?'₹'+closedArr.toLocaleString('en-IN'):contractClosed.length}</div></div>`;
 
   window._affLeads = leads;
   renderAffContent(affTab);
@@ -528,19 +605,142 @@ function switchAffTab(tab, el) {
   renderAffContent(tab);
 }
 
-function renderAffContent(tab) {
-  const leads = window._affLeads || [];
-  const c = document.getElementById('affContent');
-  if (tab==='pending') {
-    const list = leads.filter(l=>l.status==='pending');
-    c.innerHTML = list.length ? `<div class="lead-list">${list.map(pendingRow).join('')}</div>` : emptyState('No pending leads — submit a new lead above');
-  } else if (tab==='approved') {
-    const list = leads.filter(l=>l.status==='approved');
-    c.innerHTML = list.length ? `<div class="lead-list">${list.map(approvedCard).join('')}</div>` : emptyState('No approved leads yet');
-  } else {
-    const list = leads.filter(l=>l.status==='submitted');
-    c.innerHTML = list.length ? `<div class="lead-list">${list.map(submittedCard).join('')}</div>` : emptyState('No submitted leads yet');
+function applyFilters(leads, q) {
+  let list = leads;
+  if (q) {
+    const s = q.toLowerCase();
+    list = list.filter(l =>
+      (l.icpName||'').toLowerCase().includes(s) ||
+      (l.icpEmail||'').toLowerCase().includes(s) ||
+      (l.rooftop||'').toLowerCase().includes(s) ||
+      (l.group||'').toLowerCase().includes(s) ||
+      (l.affiliateName||'').toLowerCase().includes(s)
+    );
   }
+  if (filters.demoFrom)    list = list.filter(l => l.demoDate && l.demoDate >= filters.demoFrom);
+  if (filters.demoTo)      list = list.filter(l => l.demoDate && l.demoDate <= filters.demoTo);
+  if (filters.createdFrom) list = list.filter(l => l.createdAt && l.createdAt.slice(0,10) >= filters.createdFrom);
+  if (filters.createdTo)   list = list.filter(l => l.createdAt && l.createdAt.slice(0,10) <= filters.createdTo);
+  if (filters.affiliate)   list = list.filter(l => (l.affiliateName||l.affiliateId||'').toLowerCase().includes(filters.affiliate.toLowerCase()));
+  // ae filter: when AE field is tracked on deals, wire it here
+  if (filters.ae)          list = list.filter(l => (l.details?.ae||'').toLowerCase().includes(filters.ae.toLowerCase()));
+  return list;
+}
+
+function clearFilters(rebuildFn) {
+  filters = { demoFrom:'', demoTo:'', createdFrom:'', createdTo:'', affiliate:'', ae:'' };
+  rebuildFn();
+}
+
+function filterBar(scope, rebuildFn, allLeads) {
+  const curQ = window['_'+scope+'Q'] || '';
+  const affiliates = [...new Set((allLeads||[]).map(l=>l.affiliateName||l.affiliateId).filter(Boolean))];
+  const affOpts = affiliates.map(a=>`<option value="${a}" ${filters.affiliate===a?'selected':''}>${a}</option>`).join('');
+  const hasFilters = Object.values(filters).some(Boolean) || !!curQ;
+  const clearInline = `filters={demoFrom:'',demoTo:'',createdFrom:'',createdTo:'',affiliate:'',ae:''};window._${scope}Q='';${rebuildFn}`;
+  return `<div class="filter-bar">
+    <div style="flex:1;min-width:200px">
+      <div class="filter-group" style="min-width:100%">
+        <label>Search</label>
+        <input id="${scope}Search" type="text" value="${curQ.replace(/"/g,'&quot;')}" placeholder="🔍 Name, rooftop, email…" oninput="window._${scope}Q=this.value;${rebuildFn}" style="width:100%">
+      </div>
+    </div>
+    <div class="filter-group">
+      <label>Demo Date From</label>
+      <input type="date" value="${filters.demoFrom}" onchange="filters.demoFrom=this.value;${rebuildFn}">
+    </div>
+    <span class="filter-sep">→</span>
+    <div class="filter-group">
+      <label>Demo Date To</label>
+      <input type="date" value="${filters.demoTo}" onchange="filters.demoTo=this.value;${rebuildFn}">
+    </div>
+    <div class="filter-group">
+      <label>Created From</label>
+      <input type="date" value="${filters.createdFrom}" onchange="filters.createdFrom=this.value;${rebuildFn}">
+    </div>
+    <span class="filter-sep">→</span>
+    <div class="filter-group">
+      <label>Created To</label>
+      <input type="date" value="${filters.createdTo}" onchange="filters.createdTo=this.value;${rebuildFn}">
+    </div>
+    ${scope==='admin' ? `
+    <div class="filter-group">
+      <label>Affiliate</label>
+      <select onchange="filters.affiliate=this.value;${rebuildFn}">
+        <option value="">All</option>${affOpts}
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>AE <span style="font-size:9px;color:var(--text3);font-weight:400">(coming soon)</span></label>
+      <select disabled style="opacity:.45;cursor:not-allowed">
+        <option value="">All</option>
+      </select>
+    </div>
+` : ''}
+    ${hasFilters ? `<button class="btn filter-clear" onclick="${clearInline}">✕ Clear all</button>` : ''}
+  </div>`;
+}
+
+function arrSummaryBar(leads) {
+  const submitted = leads.filter(l => l.status==='submitted' && l.details?.potentialArr);
+  if (!submitted.length) return '';
+  const total = submitted.reduce((s, l) => s + Number(l.details.potentialArr||0), 0);
+  const count = submitted.length;
+  const avg   = Math.round(total / count);
+  return `<div style="display:flex;align-items:center;flex-wrap:wrap;gap:20px;padding:11px 18px;background:linear-gradient(90deg,rgba(255,107,0,.06),rgba(255,107,0,.03));border:1px solid var(--orange-border);border-radius:var(--rl);margin-bottom:12px">
+    <div style="display:flex;align-items:baseline;gap:8px">
+      <span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em">Total Potential ARR</span>
+      <span style="font-size:20px;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--orange)">₹${total.toLocaleString('en-IN')}</span>
+    </div>
+    <div style="width:1px;height:28px;background:var(--orange-border)"></div>
+    <div style="display:flex;align-items:baseline;gap:6px">
+      <span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em">Avg per deal</span>
+      <span style="font-size:14px;font-weight:600;color:var(--text)">₹${avg.toLocaleString('en-IN')}</span>
+    </div>
+    <div style="width:1px;height:28px;background:var(--orange-border)"></div>
+    <div style="display:flex;align-items:baseline;gap:6px">
+      <span style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em">Deals</span>
+      <span style="font-size:14px;font-weight:600;color:var(--text)">${count}</span>
+    </div>
+  </div>`;
+}
+
+function renderAffContent(tab) {
+  const raw = window._affLeads || [];
+  let base;
+  if      (tab==='pending')        base = raw.filter(l=>l.status==='pending');
+  else if (tab==='approved')       base = raw.filter(l=>l.status==='approved');
+  else if (tab==='demoScheduled')  base = raw.filter(l=>affStage(l,'demoScheduled'));
+  else if (tab==='demoAccepted')   base = raw.filter(l=>affStage(l,'demoAccepted'));
+  else if (tab==='closedLost')     base = raw.filter(l=>affStage(l,'closedLost'));
+  else if (tab==='contractClosed') base = raw.filter(l=>affStage(l,'contractClosed'));
+  else base = [];
+
+  const leads = applyFilters(base, window._affQ||'');
+  const c = document.getElementById('affContent');
+  const fb  = filterBar('aff', `renderAffContent('${tab}')`, raw);
+  const arr = arrSummaryBar(leads);
+
+  const emptyMsgs = {
+    pending:        'No pending leads — submit a new lead above',
+    approved:       'No approved leads yet',
+    demoScheduled:  'No demos scheduled yet',
+    demoAccepted:   'No deals in demo accepted stage yet',
+    closedLost:     'No closed lost deals — great work! 🎉',
+    contractClosed: 'No contracts closed yet — keep pushing!',
+  };
+
+  let rows;
+  if      (tab==='pending')        rows = leads.map(pendingRow);
+  else if (tab==='approved')       rows = leads.map(approvedCard);
+  else if (tab==='demoScheduled')  rows = leads.map(l=>submittedCard(l,false));
+  else if (tab==='demoAccepted')   rows = leads.map(demoAcceptedCard);
+  else if (tab==='closedLost')     rows = leads.map(closedLostCard);
+  else if (tab==='contractClosed') rows = leads.map(contractClosedCard);
+  else rows = [];
+
+  const noMatch = Object.values(filters).some(Boolean) || !!(window._affQ);
+  c.innerHTML = fb + arr + (leads.length ? `<div class="lead-list">${rows.join('')}</div>` : emptyState(noMatch ? 'No results match your filters' : emptyMsgs[tab]||'No leads'));
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -552,21 +752,31 @@ async function renderAdmin() {
     api('getLeads', {}),
     api('getRegistrations', {}),
   ]);
-  const pending   = leads.filter(l=>l.status==='pending');
-  const approved  = leads.filter(l=>l.status==='approved');
-  const submitted = leads.filter(l=>l.status==='submitted');
-  const pendingRegs = registrations.filter(r=>r.status==='pending');
+  const pending        = leads.filter(l=>l.status==='pending');
+  const approved       = leads.filter(l=>l.status==='approved');
+  const demoScheduled  = leads.filter(l=>affStage(l,'demoScheduled'));
+  const demoAccepted   = leads.filter(l=>affStage(l,'demoAccepted'));
+  const contractClosed = leads.filter(l=>affStage(l,'contractClosed'));
+  const closedLost     = leads.filter(l=>affStage(l,'closedLost'));
+  const pendingRegs    = registrations.filter(r=>r.status==='pending');
 
   document.getElementById('atc-p').textContent   = pending.length;
   document.getElementById('atc-a').textContent   = approved.length;
-  document.getElementById('atc-s').textContent   = submitted.length;
+  document.getElementById('atc-ds').textContent  = demoScheduled.length;
+  document.getElementById('atc-da').textContent  = demoAccepted.length;
+  document.getElementById('atc-cc').textContent  = contractClosed.length;
+  document.getElementById('atc-cl').textContent  = closedLost.length;
   document.getElementById('atc-all').textContent = leads.length;
   document.getElementById('atc-reg').textContent = pendingRegs.length;
 
+  const closedArr = contractClosed.reduce((s,l)=>s+Number(l.details?.arrClosed||0),0);
   document.getElementById('adminStats').innerHTML = `
     <div class="stat-card s-orange"><div class="stat-label">Pending</div><div class="stat-val">${pending.length}</div></div>
     <div class="stat-card s-green"><div class="stat-label">Approved</div><div class="stat-val">${approved.length}</div></div>
-    <div class="stat-card s-blue"><div class="stat-label">Submitted</div><div class="stat-val">${submitted.length}</div></div>`;
+    <div class="stat-card s-blue"><div class="stat-label">Demo Scheduled</div><div class="stat-val">${demoScheduled.length}</div></div>
+    <div class="stat-card" style="border-top:2.5px solid var(--teal)"><div class="stat-label">Demo Accepted</div><div class="stat-val" style="color:var(--teal)">${demoAccepted.length}</div></div>
+    <div class="stat-card" style="border-top:2.5px solid var(--gold)"><div class="stat-label">Closed ARR</div><div class="stat-val" style="color:var(--gold);font-size:${closedArr>0?'18':'32'}px">${closedArr>0?'₹'+closedArr.toLocaleString('en-IN'):contractClosed.length}</div></div>
+    <div class="stat-card" style="border-top:2.5px solid var(--red)"><div class="stat-label">Closed Lost</div><div class="stat-val" style="color:var(--red)">${closedLost.length}</div></div>`;
 
   window._adminLeads = leads;
   window._adminRegs  = registrations;
@@ -581,90 +791,278 @@ function switchAdminTab(tab, el) {
 }
 
 function renderAdminContent(tab) {
-  const leads = window._adminLeads || [];
-  const regs  = window._adminRegs  || [];
+  const allLeads = window._adminLeads || [];
+  const regs     = window._adminRegs  || [];
   const c = document.getElementById('adminContent');
-  if (tab==='pending') {
-    const list = leads.filter(l=>l.status==='pending');
-    c.innerHTML = list.length ? `<div class="lead-list">${list.map(adminPendingRow).join('')}</div>` : emptyState('No pending leads');
-  } else if (tab==='approved') {
-    const list = leads.filter(l=>l.status==='approved');
-    c.innerHTML = list.length ? `<div class="lead-list">${list.map(l=>adminGenericRow(l,'approved')).join('')}</div>` : emptyState('No approved leads');
-  } else if (tab==='submitted') {
-    const list = leads.filter(l=>l.status==='submitted');
-    c.innerHTML = list.length ? `<div class="lead-list">${list.map(l=>submittedCard(l,true)).join('')}</div>` : emptyState('No submitted leads');
-  } else if (tab==='all') {
-    c.innerHTML = leads.length ? `<div class="lead-list">${leads.map(l=>adminGenericRow(l,l.status)).join('')}</div>` : emptyState('No leads yet');
-  } else if (tab==='registrations') {
-    c.innerHTML = renderRegistrationsPanel(regs);
-  } else if (tab==='users') {
-    renderUsersPanel(c);
-  }
+
+  if (tab==='registrations') { c.innerHTML = renderRegistrationsPanel(regs); return; }
+  if (tab==='users')         { renderUsersPanel(c); return; }
+  if (tab==='logs')          { renderLogsPanel(c); return; }
+
+  const fb = filterBar('admin', `renderAdminContent('${tab}')`, allLeads);
+
+  let base;
+  if      (tab==='pending')        base = allLeads.filter(l=>l.status==='pending');
+  else if (tab==='approved')       base = allLeads.filter(l=>l.status==='approved');
+  else if (tab==='demoScheduled')  base = allLeads.filter(l=>affStage(l,'demoScheduled'));
+  else if (tab==='demoAccepted')   base = allLeads.filter(l=>affStage(l,'demoAccepted'));
+  else if (tab==='contractClosed') base = allLeads.filter(l=>affStage(l,'contractClosed'));
+  else if (tab==='closedLost')     base = allLeads.filter(l=>affStage(l,'closedLost'));
+  else                             base = allLeads;
+
+  const leads = applyFilters(base, window._adminQ||'');
+
+  let rows;
+  if (tab==='pending') rows = leads.map(adminPendingRow);
+  else                 rows = leads.map(l=>adminGenericRow(l,l.status||tab));
+
+  const emptyMsg = {
+    pending:        'No pending leads',
+    approved:       'No approved leads',
+    demoScheduled:  'No demos scheduled yet',
+    demoAccepted:   'No sales accepted leads yet',
+    contractClosed: 'No contracts closed yet',
+    closedLost:     'No closed lost deals',
+    all:            'No leads yet',
+  }[tab]||'No leads';
+  const noMatch = Object.values(filters).some(Boolean) || !!(window._adminQ);
+  // For ARR: on 'all' tab show ARR of submitted subset; on other tabs use filtered leads directly
+  const arrLeads = tab==='all' ? leads : leads;
+  const arr = arrSummaryBar(arrLeads);
+  c.innerHTML = fb + arr + (leads.length ? `<div class="lead-list">${rows.join('')}</div>` : emptyState(noMatch ? 'No results match your filters' : emptyMsg));
 }
 
 // ═══════════════════════════════════════════════════════════════════
 //  COMPONENTS
 // ═══════════════════════════════════════════════════════════════════
 function pendingRow(l) {
-  return `<div class="lead-card">
-    <div class="avatar">${initials(l.icpName)}</div>
-    <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.group} · Demo: ${fmtDate(l.demoDate)}</div></div>
-    <span class="badge badge-pending">Pending</span>
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','aff')">
+    <div class="lc-top">
+      <div class="avatar">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'}</div>
+        <div class="lead-meta">${l.rooftop}</div>
+      </div>
+      <div class="lead-actions">
+        <span class="badge badge-pending">Pending</span>
+        <button class="btn btn-sm" onclick="event.stopPropagation();openAffEditLeadModal('${l.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteLead('${l.id}',this)">Delete</button>
+      </div>
+    </div>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">Rooftop</div><div class="lc-fv">${l.rooftop||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Group</div><div class="lc-fv">${l.group||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Demo Date</div><div class="lc-fv">${fmtDate(l.demoDate)}</div></div>
+      <div class="lc-field"><div class="lc-fl">ICP Email</div><div class="lc-fv">${l.icpEmail||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Submitted</div><div class="lc-fv">${fmtDate(l.createdAt)}</div></div>
+    </div>
   </div>`;
 }
 
+async function deleteLead(leadId, btn) {
+  if (!confirm('Delete this pending lead?')) return;
+  btn.disabled = true;
+  try {
+    await api('deleteLead', { leadId });
+    toast('Lead deleted');
+    await renderAffiliate();
+  } catch(e) { toast(e.message, 'err'); btn.disabled = false; }
+}
+
 function approvedCard(l) {
-  return `<div class="prospect-card">
-    <div class="prospect-header">
-      <div class="avatar" style="background:rgba(21,146,79,.1);color:var(--green)">${initials(l.icpName)}</div>
-      <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.group} · Demo: ${fmtDate(l.demoDate)}</div></div>
-      <span class="badge badge-approved">Approved</span>
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','aff')">
+    <div class="lc-top">
+      <div class="avatar" style="background:rgba(21,146,79,.1);color:var(--green)">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'}</div>
+        <div class="lead-meta">${l.rooftop}</div>
+      </div>
+      <div class="lead-actions">
+        <span class="badge badge-approved">Approved</span>
+        <button class="btn btn-sm" onclick="event.stopPropagation();openAffEditLeadModal('${l.id}')">Edit</button>
+        <button class="btn btn-primary btn-sm" onclick="openLeadDetailsModal('${l.id}')">Fill &amp; Submit →</button>
+      </div>
     </div>
-    <button class="fill-btn" onclick="openLeadDetailsModal('${l.id}')">Fill prospect details &amp; submit to Sheets →</button>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">Rooftop</div><div class="lc-fv">${l.rooftop||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Group</div><div class="lc-fv">${l.group||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Demo Date</div><div class="lc-fv">${fmtDate(l.demoDate)}</div></div>
+      <div class="lc-field"><div class="lc-fl">ICP Email</div><div class="lc-fv">${l.icpEmail||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Approved On</div><div class="lc-fv">${fmtDate(l.createdAt)}</div></div>
+    </div>
   </div>`;
+}
+
+function stageBadge(stage) {
+  const map = { 'Demo Scheduled':'badge-demo-scheduled','Demo Accepted':'badge-demo-accepted','In Discussion':'badge-demo-accepted','Closed Lost':'badge-closed-lost','Contract Closed':'badge-contract-closed' };
+  return `<span class="badge ${map[stage]||'badge-submitted'}">${stage||'Submitted'}</span>`;
 }
 
 function submittedCard(l, isAdmin=false) {
   const d = l.details || {};
-  const prods = (d.products||[]).map(p=>`<span class="ptag">${p}</span>`).join('');
-  return `<div class="submitted-card">
-    <div style="display:flex;align-items:center;gap:12px">
-      <div class="avatar" style="background:var(--blue-dim);color:var(--blue)">${initials(l.icpName)}</div>
-      <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.group}${isAdmin ? ' · <em>'+getAffiliateName(l.affiliateId)+'</em>' : ''}</div></div>
-      <span class="badge badge-submitted">Submitted</span>
+  const src = isAdmin ? 'admin' : 'aff';
+  const stage = d.stage || 'Demo Scheduled';
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','${src}')">
+    <div class="lc-top">
+      <div class="avatar" style="background:var(--blue-dim);color:var(--blue)">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'}</div>
+        <div class="lead-meta">${l.rooftop}${isAdmin?' · '+(l.affiliateName||l.affiliateId):''}</div>
+      </div>
+      <div class="lead-actions">
+        ${stageBadge(stage)}
+        ${isAdmin
+          ? `<button class="btn btn-sm" onclick="openEditLeadModal('${l.id}')">Edit</button>
+             <button class="btn btn-primary btn-sm" onclick="openUpdateStageModal('${l.id}')">Stage →</button>`
+          : `<button class="btn btn-sm" onclick="event.stopPropagation();openAffEditLeadModal('${l.id}')">Edit</button>
+             <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openLeadDetailsModal('${l.id}')">Edit Details →</button>`
+        }
+      </div>
     </div>
-    <div class="submitted-details">
-      <div><div class="dl">Potential ARR</div><div class="dv" style="color:var(--orange)">₹${Number(d.potentialArr||0).toLocaleString('en-IN')}</div></div>
-      <div><div class="dl">Location</div><div class="dv">${d.location||'—'}</div></div>
-      <div><div class="dl">Rooftops</div><div class="dv">${d.numRooftops||'—'}</div></div>
-      <div><div class="dl">CRM</div><div class="dv">${d.crm||'—'}</div></div>
-      <div><div class="dl">Inventory</div><div class="dv">${d.totalInventory||'—'}</div></div>
-      <div><div class="dl">Demo date</div><div class="dv">${fmtDate(l.demoDate)}</div></div>
-      <div style="grid-column:1/-1"><div class="dl">Products pitched</div><div style="margin-top:4px">${prods||'—'}</div></div>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">Potential ARR</div><div class="lc-fv" style="color:var(--orange);font-weight:600">₹${Number(d.potentialArr||0).toLocaleString('en-IN')}</div></div>
+      <div class="lc-field"><div class="lc-fl">Location</div><div class="lc-fv">${d.location||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Rooftops</div><div class="lc-fv">${d.numRooftops||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Demo Date</div><div class="lc-fv">${fmtDate(l.demoDate)}</div></div>
+      <div class="lc-field"><div class="lc-fl">CRM</div><div class="lc-fv">${d.crm||'—'}</div></div>
+      ${isAdmin ? `<div class="lc-field"><div class="lc-fl">Affiliate</div><div class="lc-fv">${l.affiliateName||l.affiliateId||'—'}</div></div>` : ''}
+    </div>
+  </div>`;
+}
+
+function demoAcceptedCard(l) {
+  const d = l.details || {};
+  const prods = (d.products||[]).map(p=>`<span class="ptag" style="background:var(--teal-dim);color:var(--teal)">${p}</span>`).join('');
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','aff')">
+    <div class="lc-top">
+      <div class="avatar" style="background:var(--teal-dim);color:var(--teal)">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'}</div>
+        <div class="lead-meta">${l.rooftop}${d.stage==='In Discussion'?' · <em>In Discussion</em>':''}</div>
+      </div>
+      <div class="lead-actions">${stageBadge(d.stage||'Demo Accepted')}</div>
+    </div>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">ARR (Sales)</div><div class="lc-fv" style="color:var(--teal);font-weight:700">${d.arrSales?'₹'+Number(d.arrSales).toLocaleString('en-IN'):'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Expected Closure</div><div class="lc-fv">${fmtDate(d.expectedClosure)}</div></div>
+      <div class="lc-field"><div class="lc-fl">Demo Date</div><div class="lc-fv">${fmtDate(l.demoDate)}</div></div>
+      <div class="lc-field"><div class="lc-fl">Location</div><div class="lc-fv">${d.location||'—'}</div></div>
+    </div>
+    ${prods?`<div style="padding:8px 16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px">${prods}</div>`:''}
+  </div>`;
+}
+
+function closedLostCard(l) {
+  const d = l.details || {};
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','aff')" style="opacity:.72">
+    <div class="lc-top">
+      <div class="avatar" style="background:var(--red-dim);color:var(--red)">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'}</div>
+        <div class="lead-meta">${l.rooftop}</div>
+      </div>
+      <div class="lead-actions"><span class="badge badge-closed-lost">Closed Lost</span></div>
+    </div>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">Rooftop</div><div class="lc-fv">${l.rooftop||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Group</div><div class="lc-fv">${l.group||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Demo Date</div><div class="lc-fv">${fmtDate(l.demoDate)}</div></div>
+      <div class="lc-field"><div class="lc-fl">Location</div><div class="lc-fv">${d.location||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Potential ARR</div><div class="lc-fv">${d.potentialArr?'₹'+Number(d.potentialArr).toLocaleString('en-IN'):'—'}</div></div>
+    </div>
+  </div>`;
+}
+
+function contractClosedCard(l) {
+  const d = l.details || {};
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','aff')" style="border-color:var(--gold-border)">
+    <div class="lc-top">
+      <div class="avatar" style="background:var(--gold-dim);color:var(--gold)">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'} 🏆</div>
+        <div class="lead-meta">${l.rooftop}</div>
+      </div>
+      <div class="lead-actions"><span class="badge badge-contract-closed">Contract Closed</span></div>
+    </div>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">ARR Closed</div><div class="lc-fv" style="color:var(--gold);font-weight:700;font-size:14px">${d.arrClosed?'₹'+Number(d.arrClosed).toLocaleString('en-IN'):'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Closed On</div><div class="lc-fv">${fmtDate(d.closedOn)}</div></div>
+      <div class="lc-field"><div class="lc-fl">Product Closed</div><div class="lc-fv">${d.productClosed||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Location</div><div class="lc-fv">${d.location||'—'}</div></div>
     </div>
   </div>`;
 }
 
 function adminPendingRow(l) {
-  return `<div class="lead-card">
-    <div class="avatar">${initials(l.icpName)}</div>
-    <div class="lead-info">
-      <div class="lead-name">${l.icpName} <span style="font-size:12px;color:var(--text2);font-weight:400">— ${l.icpEmail}</span></div>
-      <div class="lead-meta">${l.rooftop} / ${l.group} · Demo: ${fmtDate(l.demoDate)} · By: ${l.affiliateName||l.affiliateId}</div>
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','admin')">
+    <div class="lc-top">
+      <div class="avatar">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'}</div>
+        <div class="lead-meta">${l.icpEmail||l.rooftop}</div>
+      </div>
+      <div class="lead-actions">
+        <button class="btn btn-sm" onclick="openEditLeadModal('${l.id}')">Edit</button>
+        <button class="btn btn-success btn-sm" onclick="approveLead('${l.id}',this)">Approve</button>
+        <button class="btn btn-danger btn-sm"  onclick="rejectLead('${l.id}',this)">Reject</button>
+      </div>
     </div>
-    <div class="lead-actions">
-      <button class="btn btn-success btn-sm" onclick="approveLead('${l.id}',this)">Approve</button>
-      <button class="btn btn-danger btn-sm"  onclick="rejectLead('${l.id}',this)">Reject</button>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">Rooftop</div><div class="lc-fv">${l.rooftop||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Group</div><div class="lc-fv">${l.group||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Demo Date</div><div class="lc-fv">${fmtDate(l.demoDate)}</div></div>
+      <div class="lc-field"><div class="lc-fl">AE</div><div class="lc-fv">${l.affiliateName||l.affiliateId||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Submitted</div><div class="lc-fv">${fmtDate(l.createdAt)}</div></div>
     </div>
   </div>`;
 }
 
 function adminGenericRow(l, status) {
-  const bc = { pending:'badge-pending', approved:'badge-approved', submitted:'badge-submitted' }[status]||'badge-pending';
-  return `<div class="lead-card">
-    <div class="avatar">${initials(l.icpName)}</div>
-    <div class="lead-info"><div class="lead-name">${l.icpName}</div><div class="lead-meta">${l.rooftop} · ${l.affiliateName||l.affiliateId} · ${fmtDate(l.createdAt)}</div></div>
-    <span class="badge ${bc}">${status}</span>
+  const isSubmitted = l.status === 'submitted';
+  const d = l.details || {};
+  const dealStage = d.stage || 'Demo Scheduled';
+
+  // Badge: submitted leads show actual deal stage; others show status badge
+  const badgeHtml = isSubmitted
+    ? stageBadge(dealStage)
+    : `<span class="badge ${{ pending:'badge-pending', approved:'badge-approved' }[status]||'badge-pending'}">${status}</span>`;
+
+  // Stage-specific extra field (3rd column slot)
+  let extraField = '';
+  if (isSubmitted) {
+    if (dealStage === 'Demo Accepted' || dealStage === 'In Discussion') {
+      extraField = `<div class="lc-field"><div class="lc-fl">ARR Sales</div><div class="lc-fv" style="color:var(--teal);font-weight:600">${d.arrSales ? '₹'+Number(d.arrSales).toLocaleString('en-IN') : '—'}</div></div>`;
+    } else if (dealStage === 'Contract Closed') {
+      extraField = `<div class="lc-field"><div class="lc-fl">ARR Closed</div><div class="lc-fv" style="color:var(--gold);font-weight:600">${d.arrClosed ? '₹'+Number(d.arrClosed).toLocaleString('en-IN') : '—'}</div></div>`;
+    } else if (dealStage === 'Closed Lost') {
+      extraField = `<div class="lc-field"><div class="lc-fl">Location</div><div class="lc-fv">${d.location||'—'}</div></div>`;
+    } else {
+      extraField = `<div class="lc-field"><div class="lc-fl">Potential ARR</div><div class="lc-fv" style="color:var(--orange);font-weight:600">${d.potentialArr ? '₹'+Number(d.potentialArr).toLocaleString('en-IN') : '—'}</div></div>`;
+    }
+  } else {
+    extraField = `<div class="lc-field"><div class="lc-fl">Group</div><div class="lc-fv">${l.group||'—'}</div></div>`;
+  }
+
+  return `<div class="lead-card" onclick="if(!event.target.closest('button'))openLeadDetailModal('${l.id}','admin')">
+    <div class="lc-top">
+      <div class="avatar">${initials(l.icpName||l.rooftop)}</div>
+      <div class="lead-info">
+        <div class="lead-name">${l.icpName||l.rooftop||'—'}</div>
+        <div class="lead-meta">${l.rooftop}</div>
+      </div>
+      <div class="lead-actions">
+        ${badgeHtml}
+        <button class="btn btn-sm" onclick="openEditLeadModal('${l.id}')">Edit</button>
+        ${isSubmitted ? `<button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openUpdateStageModal('${l.id}')">Stage →</button>` : ''}
+      </div>
+    </div>
+    <div class="lc-fields">
+      <div class="lc-field"><div class="lc-fl">Rooftop</div><div class="lc-fv">${l.rooftop||'—'}</div></div>
+      ${extraField}
+      <div class="lc-field"><div class="lc-fl">Demo Date</div><div class="lc-fv">${fmtDate(l.demoDate)}</div></div>
+      <div class="lc-field"><div class="lc-fl">Affiliate</div><div class="lc-fv">${l.affiliateName||l.affiliateId||'—'}</div></div>
+      <div class="lc-field"><div class="lc-fl">Created</div><div class="lc-fv">${fmtDate(l.createdAt)}</div></div>
+    </div>
   </div>`;
 }
 
@@ -682,9 +1080,10 @@ function renderRegistrationsPanel(regs) {
   const pRows = pending.map(r => `
     <div class="reg-card">
       <div class="avatar">${initials(r.name)}</div>
-      <div style="flex:1">
+      <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:600">${r.name} <span class="pending-pill">Pending</span></div>
         <div style="font-size:12px;color:var(--text2)">${r.email}${r.phone?' · '+r.phone:''} · ${r.company||'—'}</div>
+        ${(r.city||r.state) ? `<div style="font-size:11px;color:var(--text3);margin-top:2px">📍 ${[r.city,r.state].filter(Boolean).join(', ')}</div>` : ''}
         <div style="font-size:12px;color:var(--text3);margin-top:3px;font-style:italic">"${r.reason}"</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0">
@@ -695,9 +1094,14 @@ function renderRegistrationsPanel(regs) {
 
   const rRows = resolved.map(r => `
     <div class="lead-card">
-      <div class="avatar">${initials(r.name)}</div>
-      <div class="lead-info"><div class="lead-name">${r.name}</div><div class="lead-meta">${r.email} · ${r.company||'—'}</div></div>
-      <span class="badge ${r.status==='approved'?'badge-approved':'badge-rejected'}">${r.status}</span>
+      <div class="lc-top">
+        <div class="avatar">${initials(r.name)}</div>
+        <div class="lead-info">
+          <div class="lead-name">${r.name}</div>
+          <div class="lead-meta">${r.email} · ${r.company||'—'}${(r.city||r.state)?' · 📍 '+[r.city,r.state].filter(Boolean).join(', '):''}</div>
+        </div>
+        <span class="badge ${r.status==='approved'?'badge-approved':'badge-rejected'}">${r.status}</span>
+      </div>
     </div>`).join('');
 
   return `
@@ -758,23 +1162,42 @@ async function rejectReg(regId, btn) {
 async function renderUsersPanel(container) {
   container.innerHTML = loader('Loading users…');
   const { users } = await api('getUsers', {});
+  window._mockUsersCache = users;
   const affiliates = users.filter(u=>u.role==='affiliate');
   const admins     = users.filter(u=>u.role==='admin');
 
   const rows = list => list.map(u => `
     <div class="user-row">
       <div class="avatar" style="background:#EAECEF;color:#6B7280">${initials(u.name)}</div>
-      <div style="flex:1">
+      <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:500">${u.name}</div>
-        <div style="font-size:12px;color:var(--text2)">${u.email}</div>
+        <div style="font-size:12px;color:var(--text2)">${u.email}${u.phone?' · '+u.phone:''}</div>
+        ${(u.city||u.state) ? `<div style="font-size:11px;color:var(--text3);margin-top:2px">📍 ${[u.city,u.state].filter(Boolean).join(', ')}</div>` : ''}
       </div>
       <span class="role-pill ${u.role}">${u.role}</span>
       ${u.id===currentUser.id
         ? '<span style="font-size:11px;color:var(--text3);padding:0 8px">you</span>'
-        : `<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}','${u.name.replace(/'/g,"\\'")}',this)">Remove</button>`}
+        : `<div style="display:flex;gap:6px">
+            <button class="btn btn-sm" onclick="openEditUserModal('${u.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}','${u.name.replace(/'/g,"\\'")}',this)">Remove</button>
+           </div>`}
     </div>`).join('');
 
+  // State coverage summary
+  const stateMap = {};
+  affiliates.forEach(u => { if (u.state) { stateMap[u.state] = (stateMap[u.state]||0) + 1; } });
+  const statePills = Object.entries(stateMap).sort((a,b)=>b[1]-a[1]).map(([s,n])=>
+    `<span style="display:inline-flex;align-items:center;gap:5px;background:var(--bg3);border:1px solid var(--border2);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:500;color:var(--text2);margin:3px">
+      ${s} <span style="background:var(--orange-dim);color:var(--orange);border-radius:99px;padding:1px 7px;font-size:11px;font-weight:700">${n}</span>
+    </span>`
+  ).join('');
+
   container.innerHTML = `
+    ${Object.keys(stateMap).length ? `
+    <div class="card" style="margin-bottom:14px">
+      <div class="sec-head" style="margin-bottom:10px"><h3>State Coverage <span style="font-size:13px;color:var(--text2);font-weight:400">${Object.keys(stateMap).length} state${Object.keys(stateMap).length!==1?'s':''}</span></h3></div>
+      <div style="display:flex;flex-wrap:wrap;gap:2px">${statePills}</div>
+    </div>` : ''}
     <div class="card" style="margin-bottom:14px">
       <div class="sec-head"><h3>Affiliates <span style="font-size:13px;color:var(--text2);font-weight:400">${affiliates.length}</span></h3>
         <button class="btn btn-primary btn-sm" onclick="openAddUserModal('affiliate')">+ Add affiliate</button>
@@ -836,7 +1259,333 @@ async function deleteUser(userId, name, btn) {
 }
 
 // ═══════════════════════════════════════════════════════════════════
+//  LOGS PANEL
+// ═══════════════════════════════════════════════════════════════════
+const LOG_LABELS = {
+  login:            { icon:'🔑', label:'Login' },
+  submitLead:       { icon:'📋', label:'Lead Submitted' },
+  updateLeadStatus: { icon:'✅', label:'Lead Status Changed' },
+  deleteLead:       { icon:'🗑️', label:'Lead Deleted' },
+  submitLeadDetails:{ icon:'📝', label:'Details Submitted' },
+  register:         { icon:'👤', label:'Registration' },
+  approveRegistration:{ icon:'✔️', label:'Registration Approved' },
+  rejectRegistration: { icon:'✖️', label:'Registration Rejected' },
+  addUser:          { icon:'➕', label:'User Added' },
+  deleteUser:       { icon:'➖', label:'User Removed' },
+  editLead:         { icon:'✏️', label:'Lead Edited' },
+  editUser:         { icon:'✏️', label:'User Edited' },
+};
+
+async function renderLogsPanel(container) {
+  container.innerHTML = loader('Loading activity logs…');
+  try {
+    const { logs } = await api('getLogs', {});
+    if (!logs.length) { container.innerHTML = emptyState('No activity logged yet'); return; }
+    const rows = logs.map(l => {
+      const meta = LOG_LABELS[l.action] || { icon:'📌', label: l.action };
+      return `<div style="display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
+        <div style="font-size:18px;line-height:1;padding-top:2px">${meta.icon}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600;color:var(--text)">${meta.label}</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:2px">${l.details||'—'}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:11px;font-weight:500;color:var(--text2)">${l.actor||'—'}</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">${fmtDateTime(l.createdAt)}</div>
+        </div>
+      </div>`;
+    }).join('');
+    container.innerHTML = `<div class="card">
+      <div class="sec-head" style="margin-bottom:4px"><h3>Activity Log <span style="font-size:13px;color:var(--text2);font-weight:400">${logs.length} entries</span></h3></div>
+      <div>${rows}</div>
+    </div>`;
+  } catch(e) { container.innerHTML = emptyState('Failed to load logs: ' + e.message); }
+}
+
+// ═══════════════════════════════════════════════════════════════════
 //  LEAD ACTIONS
+// ═══════════════════════════════════════════════════════════════════
+//  EDIT MODALS
+// ═══════════════════════════════════════════════════════════════════
+function openEditLeadModal(leadId) {
+  const l = (window._adminLeads||[]).find(x=>x.id===leadId);
+  if (!l) return;
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Edit Lead</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fsec">
+      <div class="g2">
+        <div><label>ICP Name</label><input id="el_name"  type="text" value="${l.icpName||''}"></div>
+        <div><label>ICP Email</label><input id="el_email" type="email" value="${l.icpEmail||''}"></div>
+      </div>
+      <div class="g2">
+        <div><label>Rooftop</label><input id="el_rooftop" type="text" value="${l.rooftop||''}"></div>
+        <div><label>Group</label><input id="el_group" type="text" value="${l.group||''}"></div>
+      </div>
+      <div><label>Demo Date</label><input id="el_demo" type="date" value="${l.demoDate||''}"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveLeadBtn" onclick="saveEditLead('${leadId}')">Save changes</button>
+    </div>`);
+}
+
+async function saveEditLead(leadId) {
+  const data = {
+    icpName:  document.getElementById('el_name').value.trim(),
+    icpEmail: document.getElementById('el_email').value.trim(),
+    rooftop:  document.getElementById('el_rooftop').value.trim(),
+    group:    document.getElementById('el_group').value.trim(),
+    demoDate: document.getElementById('el_demo').value,
+  };
+  if (!data.rooftop) { toast('Rooftop is required','err'); return; }
+  setBtnLoading('saveLeadBtn', true);
+  try {
+    await api('editLead', { leadId, data });
+    // update in-memory
+    const l = (window._adminLeads||[]).find(x=>x.id===leadId);
+    if (l) Object.assign(l, data);
+    toast('Lead updated ✓');
+    closeModal();
+    renderAdminContent(adminTab);
+  } catch(e) { toast(e.message,'err'); }
+  finally { setBtnLoading('saveLeadBtn', false, 'Save changes'); }
+}
+
+function openEditUserModal(userId) {
+  const u = (window._mockUsersCache||[]).find(x=>x.id===userId);
+  if (!u) return;
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Edit User</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fsec">
+      <div class="g2">
+        <div><label>Name</label><input id="eu_name" type="text" value="${u.name||''}"></div>
+        <div><label>Email (Login ID)</label><input id="eu_email" type="email" value="${u.email||''}"></div>
+      </div>
+      <div class="g2">
+        <div><label>Role</label>
+          <select id="eu_role">
+            <option value="affiliate" ${u.role==='affiliate'?'selected':''}>Affiliate</option>
+            <option value="admin"     ${u.role==='admin'?'selected':''}>Admin</option>
+          </select>
+        </div>
+        <div><label>Status</label>
+          <select id="eu_status">
+            <option value="active"   ${u.status==='active'?'selected':''}>Active</option>
+            <option value="inactive" ${u.status==='inactive'?'selected':''}>Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="g2">
+        <div><label>Phone</label><input id="eu_phone" type="text" value="${u.phone||''}"></div>
+        <div><label>Company</label><input id="eu_company" type="text" value="${u.company||''}"></div>
+      </div>
+      <div class="g2">
+        <div><label>City</label><input id="eu_city" type="text" placeholder="e.g. Mumbai" value="${u.city||''}"></div>
+        <div><label>State</label>
+          <select id="eu_state">
+            <option value="">Select state…</option>
+            ${INDIAN_STATES.map(s=>`<option${u.state===s?' selected':''}>${s}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div style="background:var(--amber-dim);border:1px solid rgba(184,112,0,.2);border-radius:var(--r);padding:10px 14px;font-size:12px;color:var(--amber);margin-top:4px">
+        ⚠️ Leave password blank to keep existing password
+      </div>
+      <div class="g2" style="margin-top:8px">
+        <div><label>New Password</label><input id="eu_pass"  type="text" placeholder="Leave blank to keep current"></div>
+        <div><label>Confirm Password</label><input id="eu_pass2" type="text" placeholder="Repeat new password"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveUserBtn" onclick="saveEditUser('${userId}')">Save changes</button>
+    </div>`);
+}
+
+async function saveEditUser(userId) {
+  const p1 = document.getElementById('eu_pass').value.trim();
+  const p2 = document.getElementById('eu_pass2').value.trim();
+  if (p1 && p1 !== p2) { toast('Passwords do not match','err'); return; }
+  const data = {
+    name:    document.getElementById('eu_name').value.trim(),
+    email:   document.getElementById('eu_email').value.trim(),
+    role:    document.getElementById('eu_role').value,
+    status:  document.getElementById('eu_status').value,
+    phone:   document.getElementById('eu_phone').value.trim(),
+    company: document.getElementById('eu_company').value.trim(),
+    city:    document.getElementById('eu_city').value.trim(),
+    state:   document.getElementById('eu_state').value,
+  };
+  if (p1) data.password = p1;
+  if (!data.name || !data.email) { toast('Name and email are required','err'); return; }
+  setBtnLoading('saveUserBtn', true);
+  try {
+    await api('editUser', { userId, data });
+    toast('User updated ✓');
+    closeModal();
+    const c = document.getElementById('adminContent');
+    renderUsersPanel(c);
+  } catch(e) { toast(e.message,'err'); }
+  finally { setBtnLoading('saveUserBtn', false, 'Save changes'); }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  LEAD DETAIL VIEW MODAL (click on any card)
+// ═══════════════════════════════════════════════════════════════════
+function openLeadDetailModal(leadId, source) {
+  const leads = source==='admin' ? (window._adminLeads||[]) : (window._affLeads||[]);
+  const l = leads.find(x=>x.id===leadId);
+  if (!l) return;
+  const d = l.details || {};
+  const prods = (d.products||[]).map(p=>`<span class="ptag">${p}</span>`).join('');
+  const statusBadge = { pending:'badge-pending', approved:'badge-approved', submitted:'badge-submitted' }[l.status]||'badge-pending';
+  const hasDetails = l.status==='submitted' && (d.potentialArr||d.location||d.crm||d.products?.length||d.stage);
+
+  openModal(`
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">${l.icpName||l.rooftop||'Lead Detail'}</h2>
+        <div style="font-size:13px;color:var(--text2);margin-top:2px">${l.rooftop}${l.group&&l.group!==l.rooftop?' · '+l.group:''}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="badge ${statusBadge}">${l.status}</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+
+    <div class="fsec">
+      <div class="fsec-title">Lead Information</div>
+      <div class="g2">
+        <div><div class="dl">ICP Name</div><div class="dv">${l.icpName||'—'}</div></div>
+        <div><div class="dl">ICP Email</div><div class="dv">${l.icpEmail||'—'}</div></div>
+        <div><div class="dl">Rooftop</div><div class="dv">${l.rooftop||'—'}</div></div>
+        <div><div class="dl">Group</div><div class="dv">${l.group||'—'}</div></div>
+        <div><div class="dl">Demo Date</div><div class="dv">${fmtDate(l.demoDate)}</div></div>
+        <div><div class="dl">Submitted By</div><div class="dv">${l.affiliateName||l.affiliateId||currentUser?.name||'—'}</div></div>
+        <div><div class="dl">Created At</div><div class="dv">${fmtDateTime(l.createdAt)}</div></div>
+        <div><div class="dl">Status</div><div class="dv"><span class="badge ${statusBadge}">${l.status}</span></div></div>
+      </div>
+    </div>
+
+    ${hasDetails ? `
+    <div class="fsec">
+      <div class="fsec-title">Deal Details</div>
+      <div class="g2">
+        <div><div class="dl">Stage</div><div class="dv">${stageBadge(d.stage||'Demo Scheduled')}</div></div>
+        <div><div class="dl">Potential ARR</div><div class="dv" style="color:var(--orange);font-size:16px;font-weight:700">₹${Number(d.potentialArr||0).toLocaleString('en-IN')}</div></div>
+        <div><div class="dl">ICP Phone</div><div class="dv">${d.icpPhone||'—'}</div></div>
+        <div><div class="dl">Location</div><div class="dv">${d.location||'—'}</div></div>
+        <div><div class="dl">No. of Rooftops</div><div class="dv">${d.numRooftops||'—'}</div></div>
+        <div><div class="dl">Total Inventory</div><div class="dv">${d.totalInventory||'—'}</div></div>
+        <div><div class="dl">CRM</div><div class="dv">${d.crm||'—'}</div></div>
+        <div><div class="dl">Demo Date</div><div class="dv">${fmtDate(d.demoDate||l.demoDate)}</div></div>
+        ${(d.stage==='Demo Accepted'||d.stage==='In Discussion') ? `
+        <div><div class="dl">ARR (Sales)</div><div class="dv" style="color:var(--teal);font-weight:700">₹${Number(d.arrSales||0).toLocaleString('en-IN')}</div></div>
+        <div><div class="dl">Expected Closure</div><div class="dv">${fmtDate(d.expectedClosure)}</div></div>` : ''}
+        ${d.stage==='Contract Closed' ? `
+        <div><div class="dl">ARR Closed 🏆</div><div class="dv" style="color:var(--gold);font-weight:700;font-size:16px">₹${Number(d.arrClosed||0).toLocaleString('en-IN')}</div></div>
+        <div><div class="dl">Closed On</div><div class="dv">${fmtDate(d.closedOn)}</div></div>
+        <div style="grid-column:1/-1"><div class="dl">Product Closed On</div><div class="dv">${d.productClosed||'—'}</div></div>` : ''}
+      </div>
+      ${prods ? `<div style="margin-top:14px"><div class="dl" style="margin-bottom:8px">Products Pitched</div><div style="display:flex;flex-wrap:wrap">${prods}</div></div>` : ''}
+    </div>` : ''}
+
+    <div class="modal-footer">
+      ${source==='admin' ? `<button class="btn btn-sm" onclick="closeModal();openEditLeadModal('${leadId}')">Edit Lead</button>` : ''}
+      ${l.status==='approved'&&source==='aff' ? `<button class="btn btn-primary btn-sm" onclick="closeModal();openLeadDetailsModal('${leadId}')">Fill &amp; Submit →</button>` : ''}
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>`);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  UPDATE DEAL STAGE MODAL (admin only)
+// ═══════════════════════════════════════════════════════════════════
+function openUpdateStageModal(leadId) {
+  const l = (window._adminLeads||[]).find(x=>x.id===leadId);
+  if (!l || !l.details) { toast('No deal found for this lead','err'); return; }
+  const d = l.details;
+  const curStage = d.stage || 'Demo Scheduled';
+  const isAccepted = curStage==='Demo Accepted'||curStage==='In Discussion';
+  const isClosed   = curStage==='Contract Closed';
+
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Update Deal Stage</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="info-box" style="margin-bottom:18px">
+      <strong>${l.icpName||l.rooftop}</strong> · ${l.rooftop}<br>
+      Current stage: <span class="badge ${({ 'Demo Scheduled':'badge-demo-scheduled','Demo Accepted':'badge-demo-accepted','In Discussion':'badge-demo-accepted','Closed Lost':'badge-closed-lost','Contract Closed':'badge-contract-closed' })[curStage]||'badge-submitted'}">${curStage}</span>
+    </div>
+    <div class="fsec">
+      <div><label>Move to stage</label>
+        <select id="us_stage" onchange="onStageChange(this.value)">
+          <option value="Demo Scheduled"  ${curStage==='Demo Scheduled' ?'selected':''}>Demo Scheduled</option>
+          <option value="Demo Accepted"   ${curStage==='Demo Accepted'  ?'selected':''}>Demo Accepted</option>
+          <option value="In Discussion"   ${curStage==='In Discussion'  ?'selected':''}>In Discussion</option>
+          <option value="Contract Closed" ${curStage==='Contract Closed'?'selected':''}>Contract Closed</option>
+          <option value="Closed Lost"     ${curStage==='Closed Lost'    ?'selected':''}>Closed Lost</option>
+        </select>
+      </div>
+    </div>
+    <div id="us_acceptedFields" class="fsec" style="display:${isAccepted?'':'none'}">
+      <div class="fsec-title">Demo Accepted Details</div>
+      <div class="g2">
+        <div><label>ARR (Sales) ₹</label><input id="us_arrSales" type="number" placeholder="e.g. 500000" value="${d.arrSales||''}"></div>
+        <div><label>Expected Closure Date</label><input id="us_expectedClosure" type="date" value="${d.expectedClosure||''}"></div>
+      </div>
+    </div>
+    <div id="us_closedFields" class="fsec" style="display:${isClosed?'':'none'}">
+      <div class="fsec-title">Contract Closed Details</div>
+      <div class="g2">
+        <div><label>ARR Closed ₹</label><input id="us_arrClosed" type="number" placeholder="e.g. 450000" value="${d.arrClosed||''}"></div>
+        <div><label>Closed On Date</label><input id="us_closedOn" type="date" value="${d.closedOn||''}"></div>
+      </div>
+      <div style="margin-top:10px"><label>Product(s) Closed</label><input id="us_productClosed" placeholder="e.g. Spyne AI, Background Replacement" value="${d.productClosed||''}"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveStageBtn" onclick="saveUpdateStage('${leadId}')">Update Stage →</button>
+    </div>`);
+}
+
+function onStageChange(stage) {
+  const accepted = stage==='Demo Accepted'||stage==='In Discussion';
+  document.getElementById('us_acceptedFields').style.display = accepted ? '' : 'none';
+  document.getElementById('us_closedFields').style.display   = stage==='Contract Closed' ? '' : 'none';
+}
+
+async function saveUpdateStage(leadId) {
+  const stage = document.getElementById('us_stage').value;
+  const data  = { stage };
+  const accepted = stage==='Demo Accepted'||stage==='In Discussion';
+  if (accepted) {
+    data.arrSales        = parseFloat(document.getElementById('us_arrSales').value)||null;
+    data.expectedClosure = document.getElementById('us_expectedClosure').value||null;
+  }
+  if (stage==='Contract Closed') {
+    data.arrClosed     = parseFloat(document.getElementById('us_arrClosed').value)||null;
+    data.closedOn      = document.getElementById('us_closedOn').value||null;
+    data.productClosed = document.getElementById('us_productClosed').value||null;
+  }
+  setBtnLoading('saveStageBtn', true);
+  try {
+    await api('updateDealStage', { leadId, data });
+    const l = (window._adminLeads||[]).find(x=>x.id===leadId);
+    if (l && l.details) Object.assign(l.details, data);
+    toast(`Stage updated → ${stage} ✓`);
+    closeModal();
+    renderAdminContent(adminTab);
+  } catch(e) { toast(e.message,'err'); }
+  finally { setBtnLoading('saveStageBtn', false, 'Update Stage →'); }
+}
+
 // ═══════════════════════════════════════════════════════════════════
 async function approveLead(leadId, btn) {
   btn.disabled = true;
@@ -913,6 +1662,8 @@ async function submitApproval() {
 // ═══════════════════════════════════════════════════════════════════
 //  PROSPECT DETAILS MODAL
 // ═══════════════════════════════════════════════════════════════════
+const INDIAN_STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman & Nicobar Islands','Chandigarh','Dadra & Nagar Haveli','Delhi','Jammu & Kashmir','Ladakh','Lakshadweep','Puducherry'];
+
 const PRODUCTS  = ['Images','Videos','360 Spin','Vini - Sales Inbound','Vini - Sales Outbound','Vini - Service Inbound','Vini - Service Outbound'];
 const LOCATIONS = ['Mumbai','Delhi NCR','Bengaluru','Chennai','Hyderabad','Pune','Ahmedabad','Kolkata','Jaipur','Chandigarh','Lucknow','Other'];
 
@@ -1028,6 +1779,56 @@ async function submitLeadDetails(leadId) {
     await renderAffiliate();
   } catch(e) { toastClear(); toast(e.message,'err'); }
   finally { setBtnLoading('submitDetailsBtn', false, 'Submit to Google Sheets →'); }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  AFFILIATE — EDIT LEAD MODAL (basic lead fields)
+// ═══════════════════════════════════════════════════════════════════
+function openAffEditLeadModal(leadId) {
+  const l = (window._affLeads||[]).find(x=>x.id===leadId);
+  if (!l) return;
+  openModal(`
+    <div class="modal-header">
+      <h2 class="modal-title">Edit Lead</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fsec">
+      <div class="g2">
+        <div><label>ICP Name</label><input id="ael_name"  type="text"  value="${l.icpName||''}"></div>
+        <div><label>ICP Email</label><input id="ael_email" type="email" value="${l.icpEmail||''}"></div>
+      </div>
+      <div class="g2">
+        <div><label>Rooftop</label><input id="ael_rooftop" type="text" value="${l.rooftop||''}"></div>
+        <div><label>Group</label><input id="ael_group" type="text" value="${l.group||''}"></div>
+      </div>
+      <div><label>Demo Date</label><input id="ael_demo" type="date" value="${l.demoDate||''}"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="saveAffLeadBtn" onclick="saveAffEditLead('${leadId}')">Save changes</button>
+    </div>`);
+}
+
+async function saveAffEditLead(leadId) {
+  const data = {
+    icpName:  document.getElementById('ael_name').value.trim(),
+    icpEmail: document.getElementById('ael_email').value.trim(),
+    rooftop:  document.getElementById('ael_rooftop').value.trim(),
+    group:    document.getElementById('ael_group').value.trim(),
+    demoDate: document.getElementById('ael_demo').value,
+  };
+  if (!data.rooftop) { toast('Rooftop is required', 'err'); return; }
+  setBtnLoading('saveAffLeadBtn', true);
+  try {
+    await api('editLead', { leadId, data });
+    // update in-memory
+    const l = (window._affLeads||[]).find(x=>x.id===leadId);
+    if (l) Object.assign(l, data);
+    toast('Lead updated ✓');
+    closeModal();
+    renderAffContent(affTab);
+  } catch(e) { toast(e.message, 'err'); }
+  finally { setBtnLoading('saveAffLeadBtn', false, 'Save changes'); }
 }
 
 // ════ INIT ════
